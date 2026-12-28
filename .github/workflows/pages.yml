@@ -1,0 +1,46 @@
+name: 发布题库到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.pdf'
+      - '*.xlsx'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: 准备首页和下载文件
+        run: |
+          mkdir _site
+          cp -- ./*.html _site/index.html
+          python3 -m zipfile -c _site/buaa-aesdaa-2026.zip ./*.html
+          cp -- ./*.pdf _site/buaa-aesdaa-2026.pdf
+          cp -- ./*.xlsx _site/buaa-aesdaa-2026.xlsx
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - uses: actions/deploy-pages@v5
+        id: deployment
