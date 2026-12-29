@@ -43,7 +43,7 @@ summary{cursor:pointer}
 #index>summary::marker{color:#477eb5}
 nav{max-height:max(160px,calc(100vh - var(--top) - 125px));overflow:auto;scrollbar-width:thin;scrollbar-color:#bfd8f2 transparent}
 .nav-group{border-top:1px solid var(--edge)}
-.nav-group>summary{position:sticky;top:0;z-index:1;display:flex;gap:7px;align-items:center;padding:12px 13px;min-height:46px;line-height:1.5;background:white;color:#2f557d;list-style:none}
+.nav-group>summary{position:sticky;top:0;z-index:2;display:flex;gap:7px;align-items:center;padding:12px 13px;min-height:46px;line-height:1.5;background:white;color:#2f557d;list-style:none}
 .nav-group>summary::-webkit-details-marker{display:none}
 .nav-group>summary:focus-visible{outline-offset:-3px}
 .nav-group>summary::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 1px;border:solid #477eb5;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg)}
@@ -51,6 +51,13 @@ nav{max-height:max(160px,calc(100vh - var(--top) - 125px));overflow:auto;scrollb
 .nav-group[open]>summary{color:var(--blue);background:#f5faff}
 .nav-group>summary:hover{background:#ecf6ff}
 .nav-group strong{font-size:14px;white-space:nowrap}
+.type-group{border-top-color:#e7f0fa}
+.type-group>summary{top:46px;z-index:1;min-height:40px;padding:9px 13px 9px 25px}
+.type-group strong{font-size:13px}
+.type-group[open]>summary{background:#e9f4ff}
+.type-group>summary::before{content:"";width:4px;height:4px;border-radius:50%;background:#70a7dd}
+.type-group .question-grid{padding-top:8px}
+.type-group a{scroll-margin-top:90px}
 .subject{font-size:12px;color:#365b83}
 .group-count{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 .question-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:4px 12px 12px}
@@ -174,6 +181,155 @@ li img{display:block;max-width:100%;height:auto;background:white}
   .answer>span{flex-basis:auto}.answer+ul{margin:5pt 0 0}
   .summary,.summary b{font-size:9pt}.meta .number{font-size:12pt}.chapterLabel{margin-top:3pt}
 }
+/* Exam controls share the existing toolbar and typography. */
+.exam .tools>:not(.tabs):not(#examActions),.exam header .summary,.in-paper header{display:none}
+.exam header .wrap{padding-block:22px}
+.exam h1{margin-bottom:0;font-size:28px}
+.exam .tools{display:flex;justify-content:space-between}
+#examActions,.confirm-actions,.result-tools,.scope-tools{display:flex;align-items:center;gap:9px}
+#examStatus{color:var(--muted);font-size:14px;white-space:nowrap}
+.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:600}
+.primary:enabled:hover{background:#0e4c90}
+#exam{padding-block:22px 46px}
+.exam-panel,#examConfirm{color:var(--ink);border:1px solid var(--edge);background:white;border-radius:12px;box-shadow:0 2px 4px #17497806}
+#examSetup{max-width:840px;margin:auto;padding:25px 30px}
+#examSetup h2,#examConfirm h2{font-size:22px;color:var(--navy);line-height:1.45;margin:0}
+.exam-intro,.exam-rule,#confirmMessage{color:var(--muted);font-size:14px;margin:6px 0 0}
+.scope-block{margin-top:18px}
+.scope-head,.scope-foot,.turn,#results{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scope-head{margin-bottom:8px}
+.scope-head h3{font-size:16px;margin:0}
+.scope-tools{gap:1px}
+.scope-tools button{background:none;border:none;color:var(--blue);font-size:13px;padding:3px 9px;min-height:32px}
+.scope-tools button:hover{background:#eaf4ff}
+.scope-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scope-option{display:flex;align-items:center;gap:11px;cursor:pointer;font-size:14px;font-weight:600;min-height:46px;border:1px solid var(--edge);border-radius:8px;padding:10px 13px}
+.scope-option small{font-size:12px;margin-top:2px;display:block;font-weight:400;color:var(--muted)}
+.kinds{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scope-option input,.choice input{padding:0;margin:0;min-height:0;width:17px;height:17px;flex:none;accent-color:var(--blue);cursor:pointer}
+.scope-option:has(:checked),.choice:has(:checked){background:#edf6ff;color:#104e92;border-color:#95c3ef}
+.scope-option:hover,.choice:has(:enabled):hover{border-color:#539be2}
+.exam-rule{font-size:13px;margin:19px 0}
+.scope-foot{border-top:1px solid var(--edge);padding-top:18px}
+#poolInfo{margin:0;color:var(--blue);font-weight:600;font-size:14px}
+#poolInfo.shortage{color:#a14e17}
+#startExam{min-width:148px;font-size:16px;min-height:44px}
+.paper-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;align-items:start}
+.paper-grid aside{max-height:calc(100vh - var(--top) - 12px);overflow:auto;scrollbar-width:thin;scrollbar-color:#bfd8f2 transparent}
+#sheet>summary{font-size:16px;font-weight:700;padding:13px 16px}
+#sheet>summary::marker{color:#477eb5}
+#sheetCount{float:right;color:var(--muted);font-weight:400;font-size:13px;line-height:26px}
+#sheetGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 15px}
+.sheet-number{background:#f6f9fd;color:#416080;font-size:13px;padding:3px 0;border:1px solid #e0eaf6;min-height:36px}
+.sheet-number[data-state="answered"]{background:#dbeeff;border-color:#c1dffd;color:#105698}
+.sheet-number[data-state="right"]{background:#dff5ef;border-color:#c4e9e0;color:#0a6955}
+.sheet-number[data-state="wrong"]{background:#ffebe6;border-color:#f6d1c7;color:#a43a23}
+.sheet-number[data-state="pending"]{background:#fff3d5;border-color:#f5deac;color:#885310}
+.sheet-number[data-state="partial"]{background:#f0edff;border-color:#d4caf6;color:#58419a}
+.dot.partial::before{background:#9981dc}.verdict.partial{color:#58419a}
+.sheet-number[aria-current],.sheet-number:hover{border-color:#196dbc;box-shadow:inset 0 0 0 1px #196dbc}
+#sheetLegend{display:flex;justify-content:center;gap:8px 12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:13px 6px}
+.dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:#cbd9ea;margin-right:5px}
+.dot.answered::before{background:#83bff7}.dot.right::before{background:#4bbca0}.dot.wrong::before{background:#f38975}.dot.pending::before{background:#ebbc52}
+#jumpEmpty{display:block;margin:0 auto 14px;color:var(--blue);min-height:32px;font-size:13px}
+.question-panel{padding:24px 28px;min-width:0;overflow-wrap:anywhere}
+#examQuestion{outline:none}
+#examQuestion h2{font-size:18px;margin:15px 0 20px}
+.response{display:grid;gap:10px}
+.judge{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice,.written{display:flex;align-items:center;gap:13px}
+.choice{min-height:50px;padding:11px 16px;border:1px solid var(--edge);border-radius:8px;cursor:pointer}
+.choice b{color:inherit}
+.choice span,.written input{min-width:0}
+.choice img{display:block;max-width:100%;height:auto}
+.choice:has(:disabled),.choice input:disabled{cursor:default}
+.choice.is-right{color:#09634e;border-color:#91d4bf;background:#ebfaf4}
+.choice.is-wrong{color:#9a3824;border-color:#efbcad;background:#fff2ef}
+.written{color:var(--muted);font-size:14px}
+.written span{flex:none}
+.written input{min-height:43px;flex:1}
+.written:has(textarea){flex-direction:column;align-items:stretch;gap:6px}
+.written textarea{resize:vertical;min-height:112px}
+.written textarea,.written input{font:inherit;font-size:15px;background:#fbfdff;color:var(--ink);padding:9px 12px;border:1px solid #b9d4ee;border-radius:7px}
+.written textarea:focus{outline:2px solid #4591de;outline-offset:1px}
+.turn{border-top:1px solid var(--edge);padding-top:18px;margin-top:24px}
+.turn button{min-width:98px}
+#position{font-size:14px;color:var(--muted)}
+#examConfirm{max-width:min(395px,92vw);padding:24px;box-shadow:0 12px 56px #132c5650}
+#examConfirm::backdrop{background:#0b234755}
+#examConfirm h2{font-size:19px}
+.confirm-actions{justify-content:flex-end;margin-top:22px}
+#results{flex-wrap:wrap;margin-bottom:17px;padding:14px 22px}
+.score-box{color:var(--muted);font-size:14px;white-space:nowrap}
+#points{font-size:30px;line-height:1.2;color:var(--blue);margin-left:6px}
+#breakdown{font-size:14px;flex:1;min-width:220px;margin-left:12px}
+.result-tools button{color:var(--blue);font-size:13px;min-height:34px}
+.verdict{font-size:14px;font-weight:bold;margin-left:auto;color:var(--muted)}
+.verdict.wrong{color:#a43a23}.verdict.pending{color:#885310}.verdict.right{color:#096954}
+.feedback{margin-top:18px}
+.solution{font-weight:bold;color:var(--blue);font-size:15px}
+.rating{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;margin-top:14px}
+.rating strong{margin-right:5px}
+.rating button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+@media(max-width:900px){
+ .paper-grid{display:block}
+ .paper-grid aside{max-height:none}
+ #sheetGrid{grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}
+ .scope-list{gap:8px}
+ .scope-option{padding:9px;gap:8px}
+ .exam .tabs{flex:0 0 auto}
+ .exam .tools{min-height:56px}
+ #results{gap:8px}
+ #breakdown{order:3;flex-basis:100%;margin:0}
+}
+@media(max-width:680px){
+ #exam{padding-block:14px 30px}
+ .exam header .wrap{padding-block:15px}
+ .exam h1{font-size:21px}
+ #examSetup,.question-panel{padding:17px}
+ #examSetup h2{font-size:19px}
+ .scope-head{gap:6px;margin-bottom:6px}
+ .scope-head h3{font-size:14px}
+ .scope-block{margin-top:13px}
+ .scope-tools button{font-size:12px;padding-inline:5px}
+ .scope-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .scope-option{font-size:13px;gap:6px;padding:8px}
+ .scope-option small{font-size:11px;line-height:1.5}
+ .scope-option input{width:15px;height:15px}
+ .kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kinds .scope-option{min-height:39px}
+ .exam-intro,.exam-rule,#poolInfo{font-size:13px}
+ .exam-rule{margin:14px 0}
+ .scope-foot{padding-top:13px}
+ #startExam{min-width:96px;font-size:14px}
+ #examStatus{font-size:12px}
+ #examActions{gap:6px}
+ #examActions button{padding-inline:9px;font-size:13px}
+ #examActions:has(#retake:not([hidden])) #examStatus{display:none}
+ #examQuestion h2{font-size:16px;line-height:1.7}
+ .choice,.written{gap:9px;font-size:14px}
+ .choice{padding:10px 12px}
+ .turn button{min-width:80px}
+ #sheetGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-inline:10px}
+ #results{padding:12px 14px}
+ #breakdown,.score-box,.verdict{font-size:12px}
+ #points{font-size:24px}
+ .result-tools{gap:5px}
+ .result-tools button{padding-inline:8px;font-size:12px}
+ .rating button{padding-inline:9px}
+}
+@media(max-width:380px){
+ .tools{grid-template-columns:minmax(0,1fr) 82px auto auto;gap:4px}
+ .tools .tabs button{padding-inline:2px;font-size:12px}
+ .tools select{font-size:12px}
+ #examSetup,.question-panel{padding:13px}
+ .scope-option{padding:7px;font-size:12px}
+ .exam h1{font-size:18px}
+ .rating button{padding-inline:7px}
+}
+@media print{
+ .paper-grid{display:block}.question-panel{border:0;padding:0}.turn,.result-tools,.rating button:not([aria-pressed=true]){display:none}
+}
 </style>
 </head>
 <body class="keys" id="top">
@@ -187,8 +343,9 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <div class="bar">
  <div class="wrap tools">
   <div class="tabs" role="group" aria-label="学习模式">
-   <button data-view="keys" aria-pressed="true" title="显示答案和正确选项">对答案</button>
-   <button data-view="test" aria-pressed="false" title="隐藏答案，逐题自测">自测</button>
+   <button data-view="keys" aria-pressed="true" title="显示答案和正确选项">答案</button>
+   <button data-view="test" aria-pressed="false" title="隐藏答案，逐题练习">刷题</button>
+   <button data-view="exam" aria-pressed="false" title="选定范围，随机抽取 50 题">考试</button>
   </div>
   <select id="chapter" aria-label="按来源或章节筛选">
    <option value="">全部来源</option><option value="hw">五章作业（74 题）</option><option value="6">期末考试（247 题）</option>
@@ -198,9 +355,15 @@ li img{display:block;max-width:100%;height:auto;background:white}
   <input type="search" id="search" aria-label="搜索题号、关键词或新增题目" placeholder="搜关键词、题号或“新增”" title="可输入总题号、2-11、期末42 或“新增”" autocomplete="off">
   <output id="count" aria-live="polite">321 题</output>
   <button class="print" id="print" title="打印当前筛选结果或另存为 PDF">打印</button>
+  <div id="examActions" hidden>
+   <span id="examStatus"></span>
+   <button id="rescope" hidden>更改范围</button>
+   <button class="primary" id="submitExam" hidden>交卷</button>
+   <button class="primary" id="retake" hidden>再考一次</button>
+  </div>
  </div>
 </div>
-<main class="wrap">
+<main id="study" class="wrap">
  <aside>
   <details open id="index">
    <summary>答案速查</summary>
@@ -306,6 +469,8 @@ li img{display:block;max-width:100%;height:auto;background:white}
 </details>
 <details class="nav-group" data-heading="6">
 <summary><strong>期末考试</strong><span class="group-count">247 题</span></summary>
+<details class="nav-group type-group" data-kind="单选题">
+<summary><strong>单选题</strong><span class="group-count">82 题</span></summary>
 <div class="question-grid">
 <a href="#q75" title="期末考试第 1 题 · 总题号 75 · B" aria-label="期末考试第 1 题"><span>01</span><b class="">B</b></a>
 <a href="#q76" title="期末考试第 2 题 · 总题号 76 · A" aria-label="期末考试第 2 题"><span>02</span><b class="">A</b></a>
@@ -349,6 +514,51 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q114" title="期末考试第 40 题 · 总题号 114 · A" aria-label="期末考试第 40 题"><span>40</span><b class="">A</b></a>
 <a href="#q115" title="期末考试第 41 题 · 总题号 115 · C" aria-label="期末考试第 41 题"><span>41</span><b class="">C</b></a>
 <a href="#q116" title="期末考试第 42 题 · 总题号 116 · C" aria-label="期末考试第 42 题"><span>42</span><b class="">C</b></a>
+<a href="#q195" title="期末考试第 121 题 · 总题号 195 · B" aria-label="期末考试第 121 题"><span>121</span><b class="">B</b></a>
+<a href="#q196" title="期末考试第 122 题 · 总题号 196 · B" aria-label="期末考试第 122 题"><span>122</span><b class="">B</b></a>
+<a href="#q197" title="期末考试第 123 题 · 总题号 197 · A" aria-label="期末考试第 123 题"><span>123</span><b class="">A</b></a>
+<a href="#q198" title="期末考试第 124 题 · 总题号 198 · B" aria-label="期末考试第 124 题"><span>124</span><b class="">B</b></a>
+<a href="#q199" title="期末考试第 125 题 · 总题号 199 · A" aria-label="期末考试第 125 题"><span>125</span><b class="">A</b></a>
+<a href="#q200" title="期末考试第 126 题 · 总题号 200 · A" aria-label="期末考试第 126 题"><span>126</span><b class="">A</b></a>
+<a href="#q201" title="期末考试第 127 题 · 总题号 201 · D" aria-label="期末考试第 127 题"><span>127</span><b class="">D</b></a>
+<a href="#q202" title="期末考试第 128 题 · 总题号 202 · D" aria-label="期末考试第 128 题"><span>128</span><b class="">D</b></a>
+<a href="#q203" title="期末考试第 129 题 · 总题号 203 · B" aria-label="期末考试第 129 题"><span>129</span><b class="">B</b></a>
+<a href="#q204" title="期末考试第 130 题 · 总题号 204 · B" aria-label="期末考试第 130 题"><span>130</span><b class="">B</b></a>
+<a href="#q205" title="期末考试第 131 题 · 总题号 205 · D" aria-label="期末考试第 131 题"><span>131</span><b class="">D</b></a>
+<a href="#q206" title="期末考试第 132 题 · 总题号 206 · B" aria-label="期末考试第 132 题"><span>132</span><b class="">B</b></a>
+<a href="#q233" title="期末考试第 159 题 · 总题号 233 · A" aria-label="期末考试第 159 题"><span>159</span><b class="">A</b></a>
+<a href="#q234" title="期末考试第 160 题 · 总题号 234 · C" aria-label="期末考试第 160 题"><span>160</span><b class="">C</b></a>
+<a href="#q235" title="期末考试第 161 题 · 总题号 235 · C" aria-label="期末考试第 161 题"><span>161</span><b class="">C</b></a>
+<a href="#q236" title="期末考试第 162 题 · 总题号 236 · B" aria-label="期末考试第 162 题"><span>162</span><b class="">B</b></a>
+<a href="#q237" title="期末考试第 163 题 · 总题号 237 · B" aria-label="期末考试第 163 题"><span>163</span><b class="">B</b></a>
+<a href="#q238" title="期末考试第 164 题 · 总题号 238 · A" aria-label="期末考试第 164 题"><span>164</span><b class="">A</b></a>
+<a href="#q239" title="期末考试第 165 题 · 总题号 239 · D" aria-label="期末考试第 165 题"><span>165</span><b class="">D</b></a>
+<a href="#q240" title="期末考试第 166 题 · 总题号 240 · C" aria-label="期末考试第 166 题"><span>166</span><b class="">C</b></a>
+<a href="#q241" title="期末考试第 167 题 · 总题号 241 · C" aria-label="期末考试第 167 题"><span>167</span><b class="">C</b></a>
+<a href="#q242" title="期末考试第 168 题 · 总题号 242 · B" aria-label="期末考试第 168 题"><span>168</span><b class="">B</b></a>
+<a href="#q243" title="期末考试第 169 题 · 总题号 243 · C" aria-label="期末考试第 169 题"><span>169</span><b class="">C</b></a>
+<a href="#q267" title="期末考试第 193 题 · 总题号 267 · B" aria-label="期末考试第 193 题"><span>193</span><b class="">B</b></a>
+<a href="#q268" title="期末考试第 194 题 · 总题号 268 · C" aria-label="期末考试第 194 题"><span>194</span><b class="">C</b></a>
+<a href="#q269" title="期末考试第 195 题 · 总题号 269 · C" aria-label="期末考试第 195 题"><span>195</span><b class="">C</b></a>
+<a href="#q270" title="期末考试第 196 题 · 总题号 270 · A" aria-label="期末考试第 196 题"><span>196</span><b class="">A</b></a>
+<a href="#q271" title="期末考试第 197 题 · 总题号 271 · B" aria-label="期末考试第 197 题"><span>197</span><b class="">B</b></a>
+<a href="#q272" title="期末考试第 198 题 · 总题号 272 · A" aria-label="期末考试第 198 题"><span>198</span><b class="">A</b></a>
+<a href="#q273" title="期末考试第 199 题 · 总题号 273 · A" aria-label="期末考试第 199 题"><span>199</span><b class="">A</b></a>
+<a href="#q274" title="期末考试第 200 题 · 总题号 274 · B" aria-label="期末考试第 200 题"><span>200</span><b class="">B</b></a>
+<a href="#q275" title="期末考试第 201 题 · 总题号 275 · A" aria-label="期末考试第 201 题"><span>201</span><b class="">A</b></a>
+<a href="#q276" title="期末考试第 202 题 · 总题号 276 · A" aria-label="期末考试第 202 题"><span>202</span><b class="">A</b></a>
+<a href="#q297" title="期末考试第 223 题 · 总题号 297 · D" aria-label="期末考试第 223 题"><span>223</span><b class="">D</b></a>
+<a href="#q298" title="期末考试第 224 题 · 总题号 298 · C" aria-label="期末考试第 224 题"><span>224</span><b class="">C</b></a>
+<a href="#q299" title="期末考试第 225 题 · 总题号 299 · D" aria-label="期末考试第 225 题"><span>225</span><b class="">D</b></a>
+<a href="#q300" title="期末考试第 226 题 · 总题号 300 · B" aria-label="期末考试第 226 题"><span>226</span><b class="">B</b></a>
+<a href="#q301" title="期末考试第 227 题 · 总题号 301 · C" aria-label="期末考试第 227 题"><span>227</span><b class="">C</b></a>
+<a href="#q302" title="期末考试第 228 题 · 总题号 302 · D" aria-label="期末考试第 228 题"><span>228</span><b class="">D</b></a>
+<a href="#q303" title="期末考试第 229 题 · 总题号 303 · A" aria-label="期末考试第 229 题"><span>229</span><b class="">A</b></a>
+</div>
+</details>
+<details class="nav-group type-group" data-kind="多选题">
+<summary><strong>多选题</strong><span class="group-count">62 题</span></summary>
+<div class="question-grid">
 <a href="#q117" title="期末考试第 43 题 · 总题号 117 · A、B、C、D、E" aria-label="期末考试第 43 题"><span>43</span><b class="long">ABCDE</b></a>
 <a href="#q118" title="期末考试第 44 题 · 总题号 118 · A、B、C" aria-label="期末考试第 44 题"><span>44</span><b class="">ABC</b></a>
 <a href="#q119" title="期末考试第 45 题 · 总题号 119 · B、D" aria-label="期末考试第 45 题"><span>45</span><b class="">BD</b></a>
@@ -376,18 +586,46 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q141" title="期末考试第 67 题 · 总题号 141 · A、B、D" aria-label="期末考试第 67 题"><span>67</span><b class="">ABD</b></a>
 <a href="#q142" title="期末考试第 68 题 · 总题号 142 · A、B、D" aria-label="期末考试第 68 题"><span>68</span><b class="">ABD</b></a>
 <a href="#q143" title="期末考试第 69 题 · 总题号 143 · A、B、C、D" aria-label="期末考试第 69 题"><span>69</span><b class="">ABCD</b></a>
-<a href="#q144" title="期末考试第 70 题 · 总题号 144 · （1）不变　（2）不变　（3）不变　（4）不变" aria-label="期末考试第 70 题"><span>70</span><b class="">填空</b></a>
-<a href="#q145" title="期末考试第 71 题 · 总题号 145 · （1）油门特性" aria-label="期末考试第 71 题"><span>71</span><b class="">填空</b></a>
-<a href="#q146" title="期末考试第 72 题 · 总题号 146 · （1）降低　（2）增大　（3）增大　（4）降低" aria-label="期末考试第 72 题"><span>72</span><b class="">填空</b></a>
-<a href="#q147" title="期末考试第 73 题 · 总题号 147 · （1）或飞行速度" aria-label="期末考试第 73 题"><span>73</span><b class="">填空</b></a>
-<a href="#q148" title="期末考试第 74 题 · 总题号 148 · 参考答案" aria-label="期末考试第 74 题"><span>74</span><b class="">详解</b></a>
-<a href="#q149" title="期末考试第 75 题 · 总题号 149 · 参考答案" aria-label="期末考试第 75 题"><span>75</span><b class="">详解</b></a>
-<a href="#q150" title="期末考试第 76 题 · 总题号 150 · 参考答案" aria-label="期末考试第 76 题"><span>76</span><b class="">详解</b></a>
-<a href="#q151" title="期末考试第 77 题 · 总题号 151 · 参考答案" aria-label="期末考试第 77 题"><span>77</span><b class="">详解</b></a>
-<a href="#q152" title="期末考试第 78 题 · 总题号 152 · 参考答案" aria-label="期末考试第 78 题"><span>78</span><b class="">详解</b></a>
-<a href="#q153" title="期末考试第 79 题 · 总题号 153 · 参考答案" aria-label="期末考试第 79 题"><span>79</span><b class="">详解</b></a>
-<a href="#q154" title="期末考试第 80 题 · 总题号 154 · 参考答案" aria-label="期末考试第 80 题"><span>80</span><b class="">详解</b></a>
-<a href="#q155" title="期末考试第 81 题 · 总题号 155 · 参考答案" aria-label="期末考试第 81 题"><span>81</span><b class="">详解</b></a>
+<a href="#q207" title="期末考试第 133 题 · 总题号 207 · A、C" aria-label="期末考试第 133 题"><span>133</span><b class="">AC</b></a>
+<a href="#q208" title="期末考试第 134 题 · 总题号 208 · A、B、C、D" aria-label="期末考试第 134 题"><span>134</span><b class="">ABCD</b></a>
+<a href="#q209" title="期末考试第 135 题 · 总题号 209 · B、D" aria-label="期末考试第 135 题"><span>135</span><b class="">BD</b></a>
+<a href="#q210" title="期末考试第 136 题 · 总题号 210 · A、C" aria-label="期末考试第 136 题"><span>136</span><b class="">AC</b></a>
+<a href="#q211" title="期末考试第 137 题 · 总题号 211 · A、B、C" aria-label="期末考试第 137 题"><span>137</span><b class="">ABC</b></a>
+<a href="#q212" title="期末考试第 138 题 · 总题号 212 · A、B、C、D" aria-label="期末考试第 138 题"><span>138</span><b class="">ABCD</b></a>
+<a href="#q213" title="期末考试第 139 题 · 总题号 213 · C、D" aria-label="期末考试第 139 题"><span>139</span><b class="">CD</b></a>
+<a href="#q214" title="期末考试第 140 题 · 总题号 214 · A、B、D、E" aria-label="期末考试第 140 题"><span>140</span><b class="">ABDE</b></a>
+<a href="#q215" title="期末考试第 141 题 · 总题号 215 · B、D" aria-label="期末考试第 141 题"><span>141</span><b class="">BD</b></a>
+<a href="#q244" title="期末考试第 170 题 · 总题号 244 · A、D" aria-label="期末考试第 170 题"><span>170</span><b class="">AD</b></a>
+<a href="#q245" title="期末考试第 171 题 · 总题号 245 · A、B、C" aria-label="期末考试第 171 题"><span>171</span><b class="">ABC</b></a>
+<a href="#q246" title="期末考试第 172 题 · 总题号 246 · A、C" aria-label="期末考试第 172 题"><span>172</span><b class="">AC</b></a>
+<a href="#q247" title="期末考试第 173 题 · 总题号 247 · A、B、C、D" aria-label="期末考试第 173 题"><span>173</span><b class="">ABCD</b></a>
+<a href="#q248" title="期末考试第 174 题 · 总题号 248 · A、D" aria-label="期末考试第 174 题"><span>174</span><b class="">AD</b></a>
+<a href="#q249" title="期末考试第 175 题 · 总题号 249 · A、B、C、D" aria-label="期末考试第 175 题"><span>175</span><b class="">ABCD</b></a>
+<a href="#q250" title="期末考试第 176 题 · 总题号 250 · A、B、C" aria-label="期末考试第 176 题"><span>176</span><b class="">ABC</b></a>
+<a href="#q251" title="期末考试第 177 题 · 总题号 251 · A、C" aria-label="期末考试第 177 题"><span>177</span><b class="">AC</b></a>
+<a href="#q252" title="期末考试第 178 题 · 总题号 252 · A、B、C、D" aria-label="期末考试第 178 题"><span>178</span><b class="">ABCD</b></a>
+<a href="#q253" title="期末考试第 179 题 · 总题号 253 · A、B、C、D" aria-label="期末考试第 179 题"><span>179</span><b class="">ABCD</b></a>
+<a href="#q277" title="期末考试第 203 题 · 总题号 277 · A、B、C、D、E" aria-label="期末考试第 203 题"><span>203</span><b class="long">ABCDE</b></a>
+<a href="#q278" title="期末考试第 204 题 · 总题号 278 · B、C、D" aria-label="期末考试第 204 题"><span>204</span><b class="">BCD</b></a>
+<a href="#q279" title="期末考试第 205 题 · 总题号 279 · B、C、D" aria-label="期末考试第 205 题"><span>205</span><b class="">BCD</b></a>
+<a href="#q280" title="期末考试第 206 题 · 总题号 280 · A、B、C" aria-label="期末考试第 206 题"><span>206</span><b class="">ABC</b></a>
+<a href="#q281" title="期末考试第 207 题 · 总题号 281 · A、B、C" aria-label="期末考试第 207 题"><span>207</span><b class="">ABC</b></a>
+<a href="#q282" title="期末考试第 208 题 · 总题号 282 · A、B、C" aria-label="期末考试第 208 题"><span>208</span><b class="">ABC</b></a>
+<a href="#q283" title="期末考试第 209 题 · 总题号 283 · B、D" aria-label="期末考试第 209 题"><span>209</span><b class="">BD</b></a>
+<a href="#q284" title="期末考试第 210 题 · 总题号 284 · A、B、C、D" aria-label="期末考试第 210 题"><span>210</span><b class="">ABCD</b></a>
+<a href="#q285" title="期末考试第 211 题 · 总题号 285 · C、D" aria-label="期末考试第 211 题"><span>211</span><b class="">CD</b></a>
+<a href="#q304" title="期末考试第 230 题 · 总题号 304 · B、C、D" aria-label="期末考试第 230 题"><span>230</span><b class="">BCD</b></a>
+<a href="#q305" title="期末考试第 231 题 · 总题号 305 · A、C" aria-label="期末考试第 231 题"><span>231</span><b class="">AC</b></a>
+<a href="#q306" title="期末考试第 232 题 · 总题号 306 · A、B、D" aria-label="期末考试第 232 题"><span>232</span><b class="">ABD</b></a>
+<a href="#q307" title="期末考试第 233 题 · 总题号 307 · A、B、C" aria-label="期末考试第 233 题"><span>233</span><b class="">ABC</b></a>
+<a href="#q308" title="期末考试第 234 题 · 总题号 308 · A、C" aria-label="期末考试第 234 题"><span>234</span><b class="">AC</b></a>
+<a href="#q309" title="期末考试第 235 题 · 总题号 309 · A、B、C、D" aria-label="期末考试第 235 题"><span>235</span><b class="">ABCD</b></a>
+<a href="#q310" title="期末考试第 236 题 · 总题号 310 · A、B、C、D" aria-label="期末考试第 236 题"><span>236</span><b class="">ABCD</b></a>
+</div>
+</details>
+<details class="nav-group type-group" data-kind="判断题">
+<summary><strong>判断题</strong><span class="group-count">80 题</span></summary>
+<div class="question-grid">
 <a href="#q156" title="期末考试第 82 题 · 总题号 156 · 正确" aria-label="期末考试第 82 题"><span>82</span><b class="">正确</b></a>
 <a href="#q157" title="期末考试第 83 题 · 总题号 157 · 正确" aria-label="期末考试第 83 题"><span>83</span><b class="">正确</b></a>
 <a href="#q158" title="期末考试第 84 题 · 总题号 158 · 正确" aria-label="期末考试第 84 题"><span>84</span><b class="">正确</b></a>
@@ -427,31 +665,6 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q192" title="期末考试第 118 题 · 总题号 192 · 正确" aria-label="期末考试第 118 题"><span>118</span><b class="">正确</b></a>
 <a href="#q193" title="期末考试第 119 题 · 总题号 193 · 正确" aria-label="期末考试第 119 题"><span>119</span><b class="">正确</b></a>
 <a href="#q194" title="期末考试第 120 题 · 总题号 194 · 正确" aria-label="期末考试第 120 题"><span>120</span><b class="">正确</b></a>
-<a href="#q195" title="期末考试第 121 题 · 总题号 195 · B" aria-label="期末考试第 121 题"><span>121</span><b class="">B</b></a>
-<a href="#q196" title="期末考试第 122 题 · 总题号 196 · B" aria-label="期末考试第 122 题"><span>122</span><b class="">B</b></a>
-<a href="#q197" title="期末考试第 123 题 · 总题号 197 · A" aria-label="期末考试第 123 题"><span>123</span><b class="">A</b></a>
-<a href="#q198" title="期末考试第 124 题 · 总题号 198 · B" aria-label="期末考试第 124 题"><span>124</span><b class="">B</b></a>
-<a href="#q199" title="期末考试第 125 题 · 总题号 199 · A" aria-label="期末考试第 125 题"><span>125</span><b class="">A</b></a>
-<a href="#q200" title="期末考试第 126 题 · 总题号 200 · A" aria-label="期末考试第 126 题"><span>126</span><b class="">A</b></a>
-<a href="#q201" title="期末考试第 127 题 · 总题号 201 · D" aria-label="期末考试第 127 题"><span>127</span><b class="">D</b></a>
-<a href="#q202" title="期末考试第 128 题 · 总题号 202 · D" aria-label="期末考试第 128 题"><span>128</span><b class="">D</b></a>
-<a href="#q203" title="期末考试第 129 题 · 总题号 203 · B" aria-label="期末考试第 129 题"><span>129</span><b class="">B</b></a>
-<a href="#q204" title="期末考试第 130 题 · 总题号 204 · B" aria-label="期末考试第 130 题"><span>130</span><b class="">B</b></a>
-<a href="#q205" title="期末考试第 131 题 · 总题号 205 · D" aria-label="期末考试第 131 题"><span>131</span><b class="">D</b></a>
-<a href="#q206" title="期末考试第 132 题 · 总题号 206 · B" aria-label="期末考试第 132 题"><span>132</span><b class="">B</b></a>
-<a href="#q207" title="期末考试第 133 题 · 总题号 207 · A、C" aria-label="期末考试第 133 题"><span>133</span><b class="">AC</b></a>
-<a href="#q208" title="期末考试第 134 题 · 总题号 208 · A、B、C、D" aria-label="期末考试第 134 题"><span>134</span><b class="">ABCD</b></a>
-<a href="#q209" title="期末考试第 135 题 · 总题号 209 · B、D" aria-label="期末考试第 135 题"><span>135</span><b class="">BD</b></a>
-<a href="#q210" title="期末考试第 136 题 · 总题号 210 · A、C" aria-label="期末考试第 136 题"><span>136</span><b class="">AC</b></a>
-<a href="#q211" title="期末考试第 137 题 · 总题号 211 · A、B、C" aria-label="期末考试第 137 题"><span>137</span><b class="">ABC</b></a>
-<a href="#q212" title="期末考试第 138 题 · 总题号 212 · A、B、C、D" aria-label="期末考试第 138 题"><span>138</span><b class="">ABCD</b></a>
-<a href="#q213" title="期末考试第 139 题 · 总题号 213 · C、D" aria-label="期末考试第 139 题"><span>139</span><b class="">CD</b></a>
-<a href="#q214" title="期末考试第 140 题 · 总题号 214 · A、B、D、E" aria-label="期末考试第 140 题"><span>140</span><b class="">ABDE</b></a>
-<a href="#q215" title="期末考试第 141 题 · 总题号 215 · B、D" aria-label="期末考试第 141 题"><span>141</span><b class="">BD</b></a>
-<a href="#q216" title="期末考试第 142 题 · 总题号 216 · （1）加力温度与涡轮后温度　（2）加力推力与中间状态推力" aria-label="期末考试第 142 题"><span>142</span><b class="">填空</b></a>
-<a href="#q217" title="期末考试第 143 题 · 总题号 217 · （1）降低　（2）减小" aria-label="期末考试第 143 题"><span>143</span><b class="">填空</b></a>
-<a href="#q218" title="期末考试第 144 题 · 总题号 218 · 参考答案" aria-label="期末考试第 144 题"><span>144</span><b class="">详解</b></a>
-<a href="#q219" title="期末考试第 145 题 · 总题号 219 · 参考答案" aria-label="期末考试第 145 题"><span>145</span><b class="">详解</b></a>
 <a href="#q220" title="期末考试第 146 题 · 总题号 220 · 错误" aria-label="期末考试第 146 题"><span>146</span><b class="">错误</b></a>
 <a href="#q221" title="期末考试第 147 题 · 总题号 221 · 正确" aria-label="期末考试第 147 题"><span>147</span><b class="">正确</b></a>
 <a href="#q222" title="期末考试第 148 题 · 总题号 222 · 错误" aria-label="期末考试第 148 题"><span>148</span><b class="">错误</b></a>
@@ -465,31 +678,6 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q230" title="期末考试第 156 题 · 总题号 230 · 正确" aria-label="期末考试第 156 题"><span>156</span><b class="">正确</b></a>
 <a href="#q231" title="期末考试第 157 题 · 总题号 231 · 正确" aria-label="期末考试第 157 题"><span>157</span><b class="">正确</b></a>
 <a href="#q232" title="期末考试第 158 题 · 总题号 232 · 正确" aria-label="期末考试第 158 题"><span>158</span><b class="">正确</b></a>
-<a href="#q233" title="期末考试第 159 题 · 总题号 233 · A" aria-label="期末考试第 159 题"><span>159</span><b class="">A</b></a>
-<a href="#q234" title="期末考试第 160 题 · 总题号 234 · C" aria-label="期末考试第 160 题"><span>160</span><b class="">C</b></a>
-<a href="#q235" title="期末考试第 161 题 · 总题号 235 · C" aria-label="期末考试第 161 题"><span>161</span><b class="">C</b></a>
-<a href="#q236" title="期末考试第 162 题 · 总题号 236 · B" aria-label="期末考试第 162 题"><span>162</span><b class="">B</b></a>
-<a href="#q237" title="期末考试第 163 题 · 总题号 237 · B" aria-label="期末考试第 163 题"><span>163</span><b class="">B</b></a>
-<a href="#q238" title="期末考试第 164 题 · 总题号 238 · A" aria-label="期末考试第 164 题"><span>164</span><b class="">A</b></a>
-<a href="#q239" title="期末考试第 165 题 · 总题号 239 · D" aria-label="期末考试第 165 题"><span>165</span><b class="">D</b></a>
-<a href="#q240" title="期末考试第 166 题 · 总题号 240 · C" aria-label="期末考试第 166 题"><span>166</span><b class="">C</b></a>
-<a href="#q241" title="期末考试第 167 题 · 总题号 241 · C" aria-label="期末考试第 167 题"><span>167</span><b class="">C</b></a>
-<a href="#q242" title="期末考试第 168 题 · 总题号 242 · B" aria-label="期末考试第 168 题"><span>168</span><b class="">B</b></a>
-<a href="#q243" title="期末考试第 169 题 · 总题号 243 · C" aria-label="期末考试第 169 题"><span>169</span><b class="">C</b></a>
-<a href="#q244" title="期末考试第 170 题 · 总题号 244 · A、D" aria-label="期末考试第 170 题"><span>170</span><b class="">AD</b></a>
-<a href="#q245" title="期末考试第 171 题 · 总题号 245 · A、B、C" aria-label="期末考试第 171 题"><span>171</span><b class="">ABC</b></a>
-<a href="#q246" title="期末考试第 172 题 · 总题号 246 · A、C" aria-label="期末考试第 172 题"><span>172</span><b class="">AC</b></a>
-<a href="#q247" title="期末考试第 173 题 · 总题号 247 · A、B、C、D" aria-label="期末考试第 173 题"><span>173</span><b class="">ABCD</b></a>
-<a href="#q248" title="期末考试第 174 题 · 总题号 248 · A、D" aria-label="期末考试第 174 题"><span>174</span><b class="">AD</b></a>
-<a href="#q249" title="期末考试第 175 题 · 总题号 249 · A、B、C、D" aria-label="期末考试第 175 题"><span>175</span><b class="">ABCD</b></a>
-<a href="#q250" title="期末考试第 176 题 · 总题号 250 · A、B、C" aria-label="期末考试第 176 题"><span>176</span><b class="">ABC</b></a>
-<a href="#q251" title="期末考试第 177 题 · 总题号 251 · A、C" aria-label="期末考试第 177 题"><span>177</span><b class="">AC</b></a>
-<a href="#q252" title="期末考试第 178 题 · 总题号 252 · A、B、C、D" aria-label="期末考试第 178 题"><span>178</span><b class="">ABCD</b></a>
-<a href="#q253" title="期末考试第 179 题 · 总题号 253 · A、B、C、D" aria-label="期末考试第 179 题"><span>179</span><b class="">ABCD</b></a>
-<a href="#q254" title="期末考试第 180 题 · 总题号 254 · （1）飞行速度" aria-label="期末考试第 180 题"><span>180</span><b class="">填空</b></a>
-<a href="#q255" title="期末考试第 181 题 · 总题号 255 · 参考答案" aria-label="期末考试第 181 题"><span>181</span><b class="">详解</b></a>
-<a href="#q256" title="期末考试第 182 题 · 总题号 256 · 参考答案" aria-label="期末考试第 182 题"><span>182</span><b class="">详解</b></a>
-<a href="#q257" title="期末考试第 183 题 · 总题号 257 · 参考答案" aria-label="期末考试第 183 题"><span>183</span><b class="">详解</b></a>
 <a href="#q258" title="期末考试第 184 题 · 总题号 258 · 正确" aria-label="期末考试第 184 题"><span>184</span><b class="">正确</b></a>
 <a href="#q259" title="期末考试第 185 题 · 总题号 259 · 正确" aria-label="期末考试第 185 题"><span>185</span><b class="">正确</b></a>
 <a href="#q260" title="期末考试第 186 题 · 总题号 260 · 正确" aria-label="期末考试第 186 题"><span>186</span><b class="">正确</b></a>
@@ -499,26 +687,6 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q264" title="期末考试第 190 题 · 总题号 264 · 错误" aria-label="期末考试第 190 题"><span>190</span><b class="">错误</b></a>
 <a href="#q265" title="期末考试第 191 题 · 总题号 265 · 正确" aria-label="期末考试第 191 题"><span>191</span><b class="">正确</b></a>
 <a href="#q266" title="期末考试第 192 题 · 总题号 266 · 错误" aria-label="期末考试第 192 题"><span>192</span><b class="">错误</b></a>
-<a href="#q267" title="期末考试第 193 题 · 总题号 267 · B" aria-label="期末考试第 193 题"><span>193</span><b class="">B</b></a>
-<a href="#q268" title="期末考试第 194 题 · 总题号 268 · C" aria-label="期末考试第 194 题"><span>194</span><b class="">C</b></a>
-<a href="#q269" title="期末考试第 195 题 · 总题号 269 · C" aria-label="期末考试第 195 题"><span>195</span><b class="">C</b></a>
-<a href="#q270" title="期末考试第 196 题 · 总题号 270 · A" aria-label="期末考试第 196 题"><span>196</span><b class="">A</b></a>
-<a href="#q271" title="期末考试第 197 题 · 总题号 271 · B" aria-label="期末考试第 197 题"><span>197</span><b class="">B</b></a>
-<a href="#q272" title="期末考试第 198 题 · 总题号 272 · A" aria-label="期末考试第 198 题"><span>198</span><b class="">A</b></a>
-<a href="#q273" title="期末考试第 199 题 · 总题号 273 · A" aria-label="期末考试第 199 题"><span>199</span><b class="">A</b></a>
-<a href="#q274" title="期末考试第 200 题 · 总题号 274 · B" aria-label="期末考试第 200 题"><span>200</span><b class="">B</b></a>
-<a href="#q275" title="期末考试第 201 题 · 总题号 275 · A" aria-label="期末考试第 201 题"><span>201</span><b class="">A</b></a>
-<a href="#q276" title="期末考试第 202 题 · 总题号 276 · A" aria-label="期末考试第 202 题"><span>202</span><b class="">A</b></a>
-<a href="#q277" title="期末考试第 203 题 · 总题号 277 · A、B、C、D、E" aria-label="期末考试第 203 题"><span>203</span><b class="long">ABCDE</b></a>
-<a href="#q278" title="期末考试第 204 题 · 总题号 278 · B、C、D" aria-label="期末考试第 204 题"><span>204</span><b class="">BCD</b></a>
-<a href="#q279" title="期末考试第 205 题 · 总题号 279 · B、C、D" aria-label="期末考试第 205 题"><span>205</span><b class="">BCD</b></a>
-<a href="#q280" title="期末考试第 206 题 · 总题号 280 · A、B、C" aria-label="期末考试第 206 题"><span>206</span><b class="">ABC</b></a>
-<a href="#q281" title="期末考试第 207 题 · 总题号 281 · A、B、C" aria-label="期末考试第 207 题"><span>207</span><b class="">ABC</b></a>
-<a href="#q282" title="期末考试第 208 题 · 总题号 282 · A、B、C" aria-label="期末考试第 208 题"><span>208</span><b class="">ABC</b></a>
-<a href="#q283" title="期末考试第 209 题 · 总题号 283 · B、D" aria-label="期末考试第 209 题"><span>209</span><b class="">BD</b></a>
-<a href="#q284" title="期末考试第 210 题 · 总题号 284 · A、B、C、D" aria-label="期末考试第 210 题"><span>210</span><b class="">ABCD</b></a>
-<a href="#q285" title="期末考试第 211 题 · 总题号 285 · C、D" aria-label="期末考试第 211 题"><span>211</span><b class="">CD</b></a>
-<a href="#q286" title="期末考试第 212 题 · 总题号 286 · 参考答案" aria-label="期末考试第 212 题"><span>212</span><b class="">详解</b></a>
 <a href="#q287" title="期末考试第 213 题 · 总题号 287 · 正确" aria-label="期末考试第 213 题"><span>213</span><b class="">正确</b></a>
 <a href="#q288" title="期末考试第 214 题 · 总题号 288 · 正确" aria-label="期末考试第 214 题"><span>214</span><b class="">正确</b></a>
 <a href="#q289" title="期末考试第 215 题 · 总题号 289 · 正确" aria-label="期末考试第 215 题"><span>215</span><b class="">正确</b></a>
@@ -529,22 +697,6 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q294" title="期末考试第 220 题 · 总题号 294 · 错误" aria-label="期末考试第 220 题"><span>220</span><b class="">错误</b></a>
 <a href="#q295" title="期末考试第 221 题 · 总题号 295 · 错误" aria-label="期末考试第 221 题"><span>221</span><b class="">错误</b></a>
 <a href="#q296" title="期末考试第 222 题 · 总题号 296 · 错误" aria-label="期末考试第 222 题"><span>222</span><b class="">错误</b></a>
-<a href="#q297" title="期末考试第 223 题 · 总题号 297 · D" aria-label="期末考试第 223 题"><span>223</span><b class="">D</b></a>
-<a href="#q298" title="期末考试第 224 题 · 总题号 298 · C" aria-label="期末考试第 224 题"><span>224</span><b class="">C</b></a>
-<a href="#q299" title="期末考试第 225 题 · 总题号 299 · D" aria-label="期末考试第 225 题"><span>225</span><b class="">D</b></a>
-<a href="#q300" title="期末考试第 226 题 · 总题号 300 · B" aria-label="期末考试第 226 题"><span>226</span><b class="">B</b></a>
-<a href="#q301" title="期末考试第 227 题 · 总题号 301 · C" aria-label="期末考试第 227 题"><span>227</span><b class="">C</b></a>
-<a href="#q302" title="期末考试第 228 题 · 总题号 302 · D" aria-label="期末考试第 228 题"><span>228</span><b class="">D</b></a>
-<a href="#q303" title="期末考试第 229 题 · 总题号 303 · A" aria-label="期末考试第 229 题"><span>229</span><b class="">A</b></a>
-<a href="#q304" title="期末考试第 230 题 · 总题号 304 · B、C、D" aria-label="期末考试第 230 题"><span>230</span><b class="">BCD</b></a>
-<a href="#q305" title="期末考试第 231 题 · 总题号 305 · A、C" aria-label="期末考试第 231 题"><span>231</span><b class="">AC</b></a>
-<a href="#q306" title="期末考试第 232 题 · 总题号 306 · A、B、D" aria-label="期末考试第 232 题"><span>232</span><b class="">ABD</b></a>
-<a href="#q307" title="期末考试第 233 题 · 总题号 307 · A、B、C" aria-label="期末考试第 233 题"><span>233</span><b class="">ABC</b></a>
-<a href="#q308" title="期末考试第 234 题 · 总题号 308 · A、C" aria-label="期末考试第 234 题"><span>234</span><b class="">AC</b></a>
-<a href="#q309" title="期末考试第 235 题 · 总题号 309 · A、B、C、D" aria-label="期末考试第 235 题"><span>235</span><b class="">ABCD</b></a>
-<a href="#q310" title="期末考试第 236 题 · 总题号 310 · A、B、C、D" aria-label="期末考试第 236 题"><span>236</span><b class="">ABCD</b></a>
-<a href="#q311" title="期末考试第 237 题 · 总题号 311 · 参考答案" aria-label="期末考试第 237 题"><span>237</span><b class="">详解</b></a>
-<a href="#q312" title="期末考试第 238 题 · 总题号 312 · 参考答案" aria-label="期末考试第 238 题"><span>238</span><b class="">详解</b></a>
 <a href="#q313" title="期末考试第 239 题 · 总题号 313 · 正确" aria-label="期末考试第 239 题"><span>239</span><b class="">正确</b></a>
 <a href="#q314" title="期末考试第 240 题 · 总题号 314 · 错误" aria-label="期末考试第 240 题"><span>240</span><b class="">错误</b></a>
 <a href="#q315" title="期末考试第 241 题 · 总题号 315 · 正确" aria-label="期末考试第 241 题"><span>241</span><b class="">正确</b></a>
@@ -555,6 +707,40 @@ li img{display:block;max-width:100%;height:auto;background:white}
 <a href="#q320" title="期末考试第 246 题 · 总题号 320 · 正确" aria-label="期末考试第 246 题"><span>246</span><b class="">正确</b></a>
 <a href="#q321" title="期末考试第 247 题 · 总题号 321 · 错误" aria-label="期末考试第 247 题"><span>247</span><b class="">错误</b></a>
 </div>
+</details>
+<details class="nav-group type-group" data-kind="填空题">
+<summary><strong>填空题</strong><span class="group-count">7 题</span></summary>
+<div class="question-grid">
+<a href="#q144" title="期末考试第 70 题 · 总题号 144 · （1）不变　（2）不变　（3）不变　（4）不变" aria-label="期末考试第 70 题"><span>70</span><b class="">填空</b></a>
+<a href="#q145" title="期末考试第 71 题 · 总题号 145 · （1）油门特性" aria-label="期末考试第 71 题"><span>71</span><b class="">填空</b></a>
+<a href="#q146" title="期末考试第 72 题 · 总题号 146 · （1）降低　（2）增大　（3）增大　（4）降低" aria-label="期末考试第 72 题"><span>72</span><b class="">填空</b></a>
+<a href="#q147" title="期末考试第 73 题 · 总题号 147 · （1）或飞行速度" aria-label="期末考试第 73 题"><span>73</span><b class="">填空</b></a>
+<a href="#q216" title="期末考试第 142 题 · 总题号 216 · （1）加力温度与涡轮后温度　（2）加力推力与中间状态推力" aria-label="期末考试第 142 题"><span>142</span><b class="">填空</b></a>
+<a href="#q217" title="期末考试第 143 题 · 总题号 217 · （1）降低　（2）减小" aria-label="期末考试第 143 题"><span>143</span><b class="">填空</b></a>
+<a href="#q254" title="期末考试第 180 题 · 总题号 254 · （1）飞行速度" aria-label="期末考试第 180 题"><span>180</span><b class="">填空</b></a>
+</div>
+</details>
+<details class="nav-group type-group" data-kind="主观题">
+<summary><strong>主观题</strong><span class="group-count">16 题</span></summary>
+<div class="question-grid">
+<a href="#q148" title="期末考试第 74 题 · 总题号 148 · 参考答案" aria-label="期末考试第 74 题"><span>74</span><b class="">详解</b></a>
+<a href="#q149" title="期末考试第 75 题 · 总题号 149 · 参考答案" aria-label="期末考试第 75 题"><span>75</span><b class="">详解</b></a>
+<a href="#q150" title="期末考试第 76 题 · 总题号 150 · 参考答案" aria-label="期末考试第 76 题"><span>76</span><b class="">详解</b></a>
+<a href="#q151" title="期末考试第 77 题 · 总题号 151 · 参考答案" aria-label="期末考试第 77 题"><span>77</span><b class="">详解</b></a>
+<a href="#q152" title="期末考试第 78 题 · 总题号 152 · 参考答案" aria-label="期末考试第 78 题"><span>78</span><b class="">详解</b></a>
+<a href="#q153" title="期末考试第 79 题 · 总题号 153 · 参考答案" aria-label="期末考试第 79 题"><span>79</span><b class="">详解</b></a>
+<a href="#q154" title="期末考试第 80 题 · 总题号 154 · 参考答案" aria-label="期末考试第 80 题"><span>80</span><b class="">详解</b></a>
+<a href="#q155" title="期末考试第 81 题 · 总题号 155 · 参考答案" aria-label="期末考试第 81 题"><span>81</span><b class="">详解</b></a>
+<a href="#q218" title="期末考试第 144 题 · 总题号 218 · 参考答案" aria-label="期末考试第 144 题"><span>144</span><b class="">详解</b></a>
+<a href="#q219" title="期末考试第 145 题 · 总题号 219 · 参考答案" aria-label="期末考试第 145 题"><span>145</span><b class="">详解</b></a>
+<a href="#q255" title="期末考试第 181 题 · 总题号 255 · 参考答案" aria-label="期末考试第 181 题"><span>181</span><b class="">详解</b></a>
+<a href="#q256" title="期末考试第 182 题 · 总题号 256 · 参考答案" aria-label="期末考试第 182 题"><span>182</span><b class="">详解</b></a>
+<a href="#q257" title="期末考试第 183 题 · 总题号 257 · 参考答案" aria-label="期末考试第 183 题"><span>183</span><b class="">详解</b></a>
+<a href="#q286" title="期末考试第 212 题 · 总题号 286 · 参考答案" aria-label="期末考试第 212 题"><span>212</span><b class="">详解</b></a>
+<a href="#q311" title="期末考试第 237 题 · 总题号 311 · 参考答案" aria-label="期末考试第 237 题"><span>237</span><b class="">详解</b></a>
+<a href="#q312" title="期末考试第 238 题 · 总题号 312 · 参考答案" aria-label="期末考试第 238 题"><span>238</span><b class="">详解</b></a>
+</div>
+</details>
 </details>
    </nav>
    <div class="sidefoot"><a href="#top">回到顶部 ↑</a></div>
@@ -886,23 +1072,99 @@ li img{display:block;max-width:100%;height:auto;background:white}
   <footer>五章作业 74 题　/　期末考试 247 题　<a href="#top">回到顶部 ↑</a></footer>
  </section>
 </main>
+<section id="exam" class="wrap" aria-label="考试" hidden>
+ <form id="examSetup" class="exam-panel">
+  <h2>考试范围</h2>
+  <p class="exam-intro">按题干去重后随机抽取 50 题，每题 2 分，满分 100 分。</p>
+  <div role="group" aria-labelledby="sourceHeading" class="scope-block">
+   <div class="scope-head">
+    <h3 id="sourceHeading">题目来源</h3>
+    <div class="scope-tools">
+     <button type="button" data-pick="all">全部</button>
+     <button type="button" data-pick="hw">仅作业</button>
+     <button type="button" data-pick="final">仅期末</button>
+     <button type="button" data-pick="none">清空</button>
+    </div>
+   </div>
+   <div class="scope-list"><label class="scope-option"><input type="checkbox" name="sources" value="1" checked><span>第一章<small>航空燃气涡轮发动机技术发展</small></span></label><label class="scope-option"><input type="checkbox" name="sources" value="2" checked><span>第二章<small>航空发动机工作原理</small></span></label><label class="scope-option"><input type="checkbox" name="sources" value="3" checked><span>第三章<small>总体性能设计基础</small></span></label><label class="scope-option"><input type="checkbox" name="sources" value="4" checked><span>第四章<small>总体结构设计基础</small></span></label><label class="scope-option"><input type="checkbox" name="sources" value="5" checked><span>第五章<small>典型航空发动机总体结构设计</small></span></label><label class="scope-option"><input type="checkbox" name="sources" value="6" checked><span>期末考试<small>共 247 题</small></span></label></div>
+  </div>
+  <div role="group" aria-labelledby="kindHeading" class="scope-block">
+   <div class="scope-head">
+    <h3 id="kindHeading">题型</h3>
+    <div class="scope-tools">
+     <button type="button" data-pick="all">全部</button>
+     <button type="button" data-pick="none">清空</button>
+    </div>
+   </div>
+   <div class="scope-list kinds"><label class="scope-option"><input type="checkbox" name="kinds" value="单选题" checked><span>单选题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="多选题" checked><span>多选题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="判断题" checked><span>判断题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="填空题" checked><span>填空题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="主观题" checked><span>主观题</span></label></div>
+  </div>
+  <p class="exam-rule">多选和填空须全部答对才得分。主观题交卷后对照参考答案自评，其余题型自动判分。</p>
+  <div class="scope-foot">
+   <p id="poolInfo" role="status"></p>
+   <button id="startExam" class="primary" type="submit">开始考试</button>
+  </div>
+ </form>
+ <div id="paper" hidden>
+  <div id="results" class="exam-panel" hidden>
+   <div class="score-box" aria-live="polite"><span id="scoreLabel">本次得分</span> <strong id="points"></strong><span> / 100</span></div>
+   <div id="breakdown"></div>
+   <div class="result-tools">
+    <button id="nextPending" hidden>下一道待自评</button>
+    <button id="nextMiss" hidden>查看错题</button>
+   </div>
+  </div>
+  <div class="paper-grid">
+   <aside aria-label="考试答题卡">
+    <details id="sheet" open>
+     <summary>答题卡<span id="sheetCount"></span></summary>
+     <div id="sheetGrid"></div>
+     <div id="sheetLegend"></div>
+     <button id="jumpEmpty">跳到下一道未答题</button>
+    </details>
+   </aside>
+   <section class="exam-panel question-panel" aria-label="试题">
+    <div id="examQuestion" tabindex="-1"></div>
+    <div class="turn">
+     <button id="prevItem">上一题</button>
+     <span id="position" aria-live="polite"></span>
+     <button id="nextItem" class="primary">下一题</button>
+    </div>
+   </section>
+  </div>
+ </div>
+</section>
+<dialog id="examConfirm" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+ <form method="dialog">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmMessage"></p>
+  <div class="confirm-actions">
+   <button value="cancel" autofocus>继续答题</button>
+   <button value="proceed" class="primary" id="confirmAction"></button>
+  </div>
+ </form>
+</dialog>
 <script>
 const $=selector=>document.querySelector(selector);
 const cards=[...document.querySelectorAll("article")];
 const toc=$("#index"), nav=$("nav"), mobile=matchMedia("(max-width:900px)");
 const groups=[...nav.querySelectorAll(".nav-group")];
-const links=[...nav.querySelectorAll("a")];
+// The final-exam directory is grouped by type. Its order differs from the bank.
+const linksById=new Map([...nav.querySelectorAll("a")].map(link=>[link.hash.slice(1),link]));
 const views=[...document.querySelectorAll("[data-view]")];
 const search=$("#search"),source=$("#chapter"),type=$("#type");
 const compact=value=>value.normalize("NFKC").toLowerCase().replace(/\s+/g,"");
 const textFor=(card,selector)=>compact([...card.querySelectorAll(selector)].map(el=>el.textContent).join(" "));
-const items=cards.map((card,i)=>({
-  card,link:links[i],number:i+1,chapter:card.dataset.chapter,n:Number(card.dataset.n),
-  keys:textFor(card,"h2,.correct,.answer strong,.explain"),
-  test:textFor(card,"h2,li"),
-  title:links[i].title,label:links[i].getAttribute("aria-label"),
-  reveal:card.querySelector(".reveal")
-}));
+const items=cards.map((card,i)=>{
+  const link=linksById.get(card.id);
+  return {
+    card,link,number:i+1,chapter:card.dataset.chapter,n:Number(card.dataset.n),
+    kind:card.dataset.type,stem:compact(card.querySelector("h2").textContent),
+    keys:textFor(card,"h2,.correct,.answer strong,.explain"),
+    test:textFor(card,"h2,li"),
+    title:link.title,label:link.getAttribute("aria-label"),
+    reveal:card.querySelector(".reveal")
+  };
+});
 let mode="keys", previousOpen=null;
 toc.open=!mobile.matches;
 mobile.addEventListener("change",()=>{toc.open=!mobile.matches});
@@ -913,7 +1175,13 @@ for(const group of groups){
     if(group.open)return;
     requestAnimationFrame(()=>{
       const bounds=group.getBoundingClientRect(),box=nav.getBoundingClientRect();
-      if(bounds.bottom>box.bottom)nav.scrollTop+=Math.min(bounds.top-box.top,bounds.bottom-box.bottom);
+      const inset=group.dataset.kind?group.parentElement.querySelector("summary").offsetHeight:0;
+      if(bounds.bottom>box.bottom)nav.scrollTop+=Math.min(bounds.top-box.top-inset,bounds.bottom-box.bottom);
+      // When the page header is still visible, the bottom of the directory
+      // can extend below the viewport even after its own scroll is adjusted.
+      const visibleBottom=Math.min(group.getBoundingClientRect().bottom,box.bottom);
+      const room=group.getBoundingClientRect().top-$(".bar").getBoundingClientRect().bottom-inset-10;
+      if(visibleBottom>innerHeight-12&&room>0)window.scrollBy(0,Math.min(visibleBottom-innerHeight+12,room));
     });
   });
 }
@@ -943,15 +1211,19 @@ function update(filterChanged=false){
     if(show){
       count++;
       counts.set(chapter,(counts.get(chapter)||0)+1);
+      if(chapter==="6")counts.set(item.kind,(counts.get(item.kind)||0)+1);
     }
   }
   groups.forEach((group,i)=>{
-    const n=counts.get(group.dataset.heading)||0;
+    const kind=group.dataset.kind;
+    const n=counts.get(kind||group.dataset.heading)||0;
     const previouslyHidden=group.hidden;
     group.hidden=!n;
     group.querySelector(".group-count").textContent=n+" 题";
     if(!active&&previousOpen)group.open=previousOpen[i];
-    if(active&&n&&(filterChanged||previouslyHidden))group.open=true;
+    if(active&&n&&(filterChanged||previouslyHidden)){
+      group.open=kind&&!type.value&&!q?previousOpen[i]:true;
+    }
   });
   if(!active)previousOpen=null;
   $("#count").textContent=count+" 题";
@@ -996,16 +1268,15 @@ document.querySelectorAll(".analysis-toggle").forEach(button=>{
     button.textContent=panel.hidden?"简要分析":"收起分析";
   });
 });
-views.forEach(button=>button.addEventListener("click",()=>{
-  if(mode===button.dataset.view)return;
+function setStudyMode(next){
+  if(mode===next)return;
   const top=$(".bar").getBoundingClientRect().bottom;
   const current=cards.find(card=>!card.hidden&&card.getBoundingClientRect().bottom>top);
   const before=current?.getBoundingClientRect().top;
-  mode=button.dataset.view;
+  mode=next;
   const test=mode==="test";
   document.body.classList.toggle("test",test);
   document.body.classList.toggle("keys",!test);
-  views.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
   $("#index > summary").textContent=test?"题号导航":"答案速查";
   for(const item of items){
     item.link.title=test?item.label:item.title;
@@ -1015,7 +1286,7 @@ views.forEach(button=>button.addEventListener("click",()=>{
   update();
   if(!current||current.hidden)window.scrollTo(0,0);
   else if(before<=top+30)window.scrollBy(0,current.getBoundingClientRect().top-before);
-}));
+}
 
 function highlightTarget(){
   const selected=items.find(item=>item.link.hash===location.hash);
@@ -1023,11 +1294,12 @@ function highlightTarget(){
   if(!selected)return;
   const link=selected.link;
   link.setAttribute("aria-current","location");
-  link.closest("details").open=true;
+  for(let g=link.closest(".nav-group");g;g=g.parentElement.closest(".nav-group"))g.open=true;
   if(!toc.open||link.hidden)return;
   const bounds=link.getBoundingClientRect(),box=nav.getBoundingClientRect();
-  if(bounds.top<box.top+50||bounds.bottom>box.bottom){
-    nav.scrollTop+=bounds.top-box.top-box.height/2;
+  const inset=selected.chapter==="6"?90:48;
+  if(bounds.top<box.top+inset||bounds.bottom>box.bottom){
+    nav.scrollTop+=bounds.top-box.top-(box.height+inset)/2+bounds.height/2;
   }
 }
 for(const {link,card} of items){
@@ -1045,6 +1317,322 @@ window.addEventListener("hashchange",highlightTarget);
 new ResizeObserver(()=>document.documentElement.style.setProperty("--top",Math.ceil($(".bar").getBoundingClientRect().height+16)+"px")).observe($(".bar"));
 update();
 highlightTarget();
+// The paper is separate from the bank. Only the question and its options
+// are copied into the active paper. Explanations are rendered after submission.
+(()=>{
+  const size=50, answerKey={"1":["正确"],"2":["正确"],"3":["错误"],"4":["正确"],"5":["错误"],"6":["A","B","C","D"],"7":["A","B","C","D","E"],"8":["A","B","C","D"],"9":["A","B","C","D"],"10":["A","B","C","D"],"11":["A","B","C","D"],"12":["C"],"13":["A"],"14":["D"],"15":["D"],"16":["错误"],"17":["错误"],"18":["错误"],"19":["错误"],"20":["错误"],"21":["A","C"],"22":["B","D"],"23":["A","C","D"],"24":["A","C"],"25":["A","B","C","D"],"26":["A"],"27":["B"],"28":["B"],"29":["A"],"30":["不变","不变","不变","不变"],"31":["加力温度与涡轮后温度","加力推力与中间状态推力"],"32":["油门特性"],"33":["错误"],"34":["A","D"],"35":["B","D"],"36":["A","B","D"],"37":["A","D"],"38":["A","B","C","D"],"39":["B"],"40":["A"],"41":["C"],"42":["降低","减小"],"43":["正确"],"44":["B","D"],"45":["正确"],"46":["正确"],"47":["正确"],"48":["正确"],"49":["正确"],"50":["A","B","D","E","F"],"51":["A","B","C","D"],"52":["A","B","C","D"],"53":["A","B","C","D"],"54":["A","B","C"],"55":["A","B","D"],"56":["B"],"57":["C"],"58":["C"],"59":["C"],"60":["正确"],"61":["正确"],"62":["正确"],"63":["正确"],"64":["正确"],"65":["A","B","C","D"],"66":["A","B","D"],"67":["A","B"],"68":["A","B","D"],"69":["A","B","C","D"],"70":["A","C","D"],"71":["D"],"72":["D"],"73":["B"],"74":["D"],"75":["B"],"76":["A"],"77":["B"],"78":["C"],"79":["C"],"80":["A"],"81":["D"],"82":["D"],"83":["D"],"84":["C"],"85":["C"],"86":["D"],"87":["C"],"88":["C"],"89":["D"],"90":["B"],"91":["B"],"92":["D"],"93":["A"],"94":["B"],"95":["D"],"96":["D"],"97":["A"],"98":["B"],"99":["B"],"100":["C"],"101":["D"],"102":["C"],"103":["D"],"104":["C"],"105":["A"],"106":["A"],"107":["C"],"108":["B"],"109":["B"],"110":["B"],"111":["D"],"112":["A"],"113":["A"],"114":["A"],"115":["C"],"116":["C"],"117":["A","B","C","D","E"],"118":["A","B","C"],"119":["B","D"],"120":["A","C","D"],"121":["A","B","C","D"],"122":["A","B"],"123":["A","B","C","D"],"124":["A","B","C"],"125":["A","D"],"126":["A","C","D"],"127":["A","B","C","D"],"128":["A","B","C","D"],"129":["A","B","D"],"130":["A","B","C","D"],"131":["A","B","C"],"132":["A","D"],"133":["B","C"],"134":["A","B","C","D"],"135":["A","B","C","D"],"136":["B","C","D"],"137":["A","B","C","D"],"138":["A","B","C"],"139":["A","B","C"],"140":["A","B"],"141":["A","B","D"],"142":["A","B","D"],"143":["A","B","C","D"],"144":["不变","不变","不变","不变"],"145":["油门特性"],"146":["降低","增大","增大","降低"],"147":["或飞行速度"],"156":["正确"],"157":["正确"],"158":["正确"],"159":["正确"],"160":["错误"],"161":["正确"],"162":["正确"],"163":["错误"],"164":["错误"],"165":["正确"],"166":["正确"],"167":["错误"],"168":["正确"],"169":["正确"],"170":["正确"],"171":["正确"],"172":["正确"],"173":["正确"],"174":["正确"],"175":["正确"],"176":["错误"],"177":["正确"],"178":["正确"],"179":["正确"],"180":["正确"],"181":["正确"],"182":["错误"],"183":["正确"],"184":["错误"],"185":["正确"],"186":["正确"],"187":["正确"],"188":["正确"],"189":["错误"],"190":["正确"],"191":["正确"],"192":["正确"],"193":["正确"],"194":["正确"],"195":["B"],"196":["B"],"197":["A"],"198":["B"],"199":["A"],"200":["A"],"201":["D"],"202":["D"],"203":["B"],"204":["B"],"205":["D"],"206":["B"],"207":["A","C"],"208":["A","B","C","D"],"209":["B","D"],"210":["A","C"],"211":["A","B","C"],"212":["A","B","C","D"],"213":["C","D"],"214":["A","B","D","E"],"215":["B","D"],"216":["加力温度与涡轮后温度","加力推力与中间状态推力"],"217":["降低","减小"],"220":["错误"],"221":["正确"],"222":["错误"],"223":["正确"],"224":["正确"],"225":["正确"],"226":["正确"],"227":["错误"],"228":["错误"],"229":["错误"],"230":["正确"],"231":["正确"],"232":["正确"],"233":["A"],"234":["C"],"235":["C"],"236":["B"],"237":["B"],"238":["A"],"239":["D"],"240":["C"],"241":["C"],"242":["B"],"243":["C"],"244":["A","D"],"245":["A","B","C"],"246":["A","C"],"247":["A","B","C","D"],"248":["A","D"],"249":["A","B","C","D"],"250":["A","B","C"],"251":["A","C"],"252":["A","B","C","D"],"253":["A","B","C","D"],"254":["飞行速度"],"258":["正确"],"259":["正确"],"260":["正确"],"261":["正确"],"262":["错误"],"263":["正确"],"264":["错误"],"265":["正确"],"266":["错误"],"267":["B"],"268":["C"],"269":["C"],"270":["A"],"271":["B"],"272":["A"],"273":["A"],"274":["B"],"275":["A"],"276":["A"],"277":["A","B","C","D","E"],"278":["B","C","D"],"279":["B","C","D"],"280":["A","B","C"],"281":["A","B","C"],"282":["A","B","C"],"283":["B","D"],"284":["A","B","C","D"],"285":["C","D"],"287":["正确"],"288":["正确"],"289":["正确"],"290":["错误"],"291":["正确"],"292":["错误"],"293":["错误"],"294":["错误"],"295":["错误"],"296":["错误"],"297":["D"],"298":["C"],"299":["D"],"300":["B"],"301":["C"],"302":["D"],"303":["A"],"304":["B","C","D"],"305":["A","C"],"306":["A","B","D"],"307":["A","B","C"],"308":["A","C"],"309":["A","B","C","D"],"310":["A","B","C","D"],"313":["正确"],"314":["错误"],"315":["正确"],"316":["正确"],"317":["错误"],"318":["正确"],"319":["正确"],"320":["正确"],"321":["错误"]};
+  const exam=$("#exam"),setup=$("#examSetup"),paper=$("#paper"),sheet=$("#sheet");
+  const grid=$("#sheetGrid"),question=$("#examQuestion"),confirmBox=$("#examConfirm");
+  const sources=[...setup.querySelectorAll('[name="sources"]')];
+  const kinds=[...setup.querySelectorAll('[name="kinds"]')];
+  const statusText={blank:"未答",answered:"已答",right:"答对",wrong:"答错",partial:"部分正确",pending:"待自评"};
+  let entries=[],at=0,submitted=false,pool=[],studyY=0;
+  const make=(tag,cls="",text="")=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    node.textContent=text;
+    return node;
+  };
+  const complete=entry=>entry.values.length>0&&entry.values.every(v=>v.trim()!=="");
+  const selected=list=>new Set(list.filter(input=>input.checked).map(input=>input.value));
+
+  function updatePool(){
+    const chapters=selected(sources),types=selected(kinds);
+    const groupsByStem=new Map();
+    let count=0;
+    for(const item of items){
+      if(!chapters.has(item.chapter)||!types.has(item.kind))continue;
+      count++;
+      if(!groupsByStem.has(item.stem))groupsByStem.set(item.stem,[]);
+      groupsByStem.get(item.stem).push(item);
+    }
+    pool=[...groupsByStem.values()];
+    const missing=size-pool.length;
+    $("#poolInfo").textContent=!chapters.size?"请至少选择一个题目来源。":!types.size?"请至少选择一种题型。":
+      missing>0?"可抽 "+pool.length+" 题，还差 "+missing+" 题，请扩大范围。":
+      count===pool.length?"可抽 "+count+" 题":"共 "+count+" 题，去重后可抽 "+pool.length+" 题";
+    $("#poolInfo").classList.toggle("shortage",missing>0);
+    $("#startExam").disabled=missing>0;
+  }
+  setup.addEventListener("change",updatePool);
+  setup.querySelectorAll("[data-pick]").forEach(button=>button.addEventListener("click",()=>{
+    const pick=button.dataset.pick;
+    for(const input of button.closest(".scope-block").querySelectorAll("input")){
+      input.checked=pick==="all"||(pick==="hw"&&input.value!=="6")||(pick==="final"&&input.value==="6");
+    }
+    updatePool();
+  }));
+  function sample(){
+    // Draw stems uniformly, then choose one eligible source for each stem.
+    const batch=pool.slice();
+    for(let i=0;i<size;i++){
+      const j=i+Math.floor(Math.random()*(batch.length-i));
+      [batch[i],batch[j]]=[batch[j],batch[i]];
+    }
+    return batch.slice(0,size).map(versions=>{
+      const item=versions[Math.floor(Math.random()*versions.length)];
+      const key=answerKey[item.number];
+      const values=item.kind==="填空题"?Array(key.length).fill(""):item.kind==="主观题"?[""]:[];
+      return {item,key,values,points:null};
+    });
+  }
+  function grade(entry){
+    if(!complete(entry))return 0;
+    if(entry.item.kind==="主观题")return null;
+    if(entry.item.kind==="填空题"){
+      return entry.key.every((answer,i)=>compact(answer)===compact(entry.values[i]))?2:0;
+    }
+    return entry.values.length===entry.key.length&&entry.key.every(x=>entry.values.includes(x))?2:0;
+  }
+  function status(entry){
+    if(!complete(entry))return "blank";
+    if(!submitted)return "answered";
+    if(entry.points===null)return "pending";
+    return entry.points===2?"right":entry.points===1?"partial":"wrong";
+  }
+  const unfinished=()=>entries.length&&(!submitted||entries.some(entry=>entry.points===null));
+  function confirmAction(title,message,action,proceed){
+    $("#confirmTitle").textContent=title;
+    $("#confirmMessage").textContent=message;
+    $("#confirmAction").textContent=action;
+    confirmBox.querySelector('[value="cancel"]').textContent=submitted?"继续自评":"继续答题";
+    confirmBox.returnValue="cancel";
+    confirmBox.addEventListener("close",()=>{
+      if(confirmBox.returnValue==="proceed")proceed();
+    },{once:true});
+    confirmBox.showModal();
+  }
+  function guardExit(proceed){
+    if(!unfinished())return proceed();
+    confirmAction(submitted?"还有主观题未自评":"退出本次考试？","离开后将清除本次作答。","确认退出",proceed);
+  }
+  window.addEventListener("beforeunload",event=>{
+    if(unfinished()&&entries.some(e=>e.values.some(v=>v.trim()))){
+      event.preventDefault();
+      event.returnValue=true;
+    }
+  });
+  function clearPaper(){
+    entries=[];at=0;submitted=false;
+    paper.hidden=true;
+    $("#results").hidden=$("#submitExam").hidden=$("#retake").hidden=$("#rescope").hidden=true;
+    document.body.classList.remove("in-paper");
+    grid.replaceChildren();
+    question.replaceChildren();
+  }
+  function configure(){
+    clearPaper();
+    setup.hidden=false;
+    $("#examStatus").textContent="随机抽题 · 50 题";
+    updatePool();
+    window.scrollTo(0,0);
+  }
+  function switchView(next){
+    const entering=next==="exam",leaving=!exam.hidden;
+    views.forEach(button=>button.setAttribute("aria-pressed",String(next===button.dataset.view)));
+    if(entering)studyY=window.scrollY;
+    $("#study").hidden=entering;
+    exam.hidden=$("#examActions").hidden=!entering;
+    document.body.classList.toggle("exam",entering);
+    if(entering)return configure();
+    if(leaving){
+      clearPaper();
+      window.scrollTo(0,studyY);
+    }
+    setStudyMode(next);
+  }
+  for(const button of views)button.addEventListener("click",()=>{
+    if(button.getAttribute("aria-pressed")==="true")return;
+    guardExit(()=>switchView(button.dataset.view));
+  });
+  function start(){
+    updatePool();
+    if(pool.length<size)return;
+    clearPaper();
+    entries=sample();
+    setup.hidden=true;
+    paper.hidden=$("#submitExam").hidden=false;
+    document.body.classList.add("in-paper");
+    sheet.open=!mobile.matches;
+    for(let i=0;i<size;i++){
+      const button=make("button","sheet-number",String(i+1).padStart(2,"0"));
+      button.addEventListener("click",()=>showItem(i));
+      grid.append(button);
+    }
+    showItem(0);
+  }
+  setup.addEventListener("submit",event=>{event.preventDefault();start()});
+  $("#retake").addEventListener("click",()=>guardExit(start));
+  $("#rescope").addEventListener("click",()=>guardExit(configure));
+  mobile.addEventListener("change",()=>{sheet.open=!mobile.matches});
+
+  function refresh(){
+    const counts={blank:0,answered:0,right:0,wrong:0,partial:0,pending:0};
+    let points=0;
+    entries.forEach((entry,i)=>{
+      const state=status(entry),button=grid.children[i];
+      counts[state]++;
+      points+=entry.points??0;
+      button.dataset.state=state;
+      const label="第 "+(i+1)+" 题，"+statusText[state];
+      button.title=label;
+      button.setAttribute("aria-label",label);
+      if(i===at)button.setAttribute("aria-current","step");
+      else button.removeAttribute("aria-current");
+    });
+    const progress="已答 "+(size-counts.blank)+" / "+size;
+    $("#examStatus").textContent=submitted?"已交卷":progress;
+    $("#sheetCount").textContent=submitted?"共 50 题":progress;
+    $("#jumpEmpty").hidden=submitted||!counts.blank;
+    const states=submitted?["right","wrong","partial","blank","pending"].filter(s=>counts[s]):["answered","blank"];
+    $("#sheetLegend").replaceChildren(...states.map(s=>make("span","dot "+s,statusText[s])));
+    if(!submitted)return;
+    $("#scoreLabel").textContent=counts.pending?"已得分":"本次得分";
+    $("#points").textContent=points;
+    $("#breakdown").textContent=states.map(s=>statusText[s]+" "+counts[s]+" 题").join(" · ");
+    $("#nextPending").hidden=!counts.pending;
+    $("#nextMiss").hidden=!counts.wrong&&!counts.blank&&!counts.partial;
+    const entry=entries[at],state=status(entry);
+    $("#verdict").textContent=state==="pending"?"待自评":statusText[state]+" · "+entry.points+" 分";
+    $("#verdict").className="verdict "+state;
+  }
+
+  function chooseOptions(entry,area){
+    const multiple=entry.item.kind==="多选题";
+    const options=entry.item.kind==="判断题"?["正确","错误"].map(value=>[value,null]):
+      [...entry.item.card.querySelectorAll("li")].map(li=>[li.querySelector("b").textContent,li.querySelector("span")]);
+    area.classList.add("choices");
+    if(entry.item.kind==="判断题")area.classList.add("judge");
+    for(const [value,content] of options){
+      const label=make("label","choice"), input=make("input");
+      input.type=multiple?"checkbox":"radio";
+      input.name="option";input.value=value;
+      input.checked=entry.values.includes(value);
+      input.disabled=submitted;
+      input.addEventListener("change",()=>{
+        if(submitted)return;
+        entry.values=[...area.querySelectorAll("input:checked")].map(el=>el.value);
+        refresh();
+      });
+      label.append(input,make("b","",value));
+      if(content)label.append(content.cloneNode(true));
+      if(submitted){
+        if(entry.key.includes(value))label.classList.add("is-right");
+        else if(input.checked)label.classList.add("is-wrong");
+      }
+      area.append(label);
+    }
+  }
+  function writeText(entry,area){
+    const essay=entry.item.kind==="主观题";
+    entry.values.forEach((value,i)=>{
+      const label=make("label","written");
+      const field=make(essay?"textarea":"input");
+      if(essay)field.rows=5;
+      else field.type="text";
+      field.autocomplete="off";
+      field.placeholder=submitted?"未作答":essay?"在这里写下你的思路和答案":"输入答案";
+      field.readOnly=submitted;
+      field.value=value;
+      field.addEventListener("input",()=>{
+        const wasComplete=complete(entry);
+        entry.values[i]=field.value;
+        if(complete(entry)!==wasComplete)refresh();
+      });
+      label.append(make("span","",essay?"你的作答":"第 "+(i+1)+" 空"),field);
+      area.append(label);
+    });
+  }
+  function addFeedback(entry){
+    const original=entry.item.card;
+    const feedback=make("div","feedback");
+    if(entry.item.kind!=="主观题"){
+      feedback.append(make("div","solution","正确答案　"+original.querySelector(".key").textContent));
+    }
+    for(const panel of original.querySelectorAll(":scope > .explain")){
+      const copy=panel.cloneNode(true);
+      copy.hidden=false;
+      copy.removeAttribute("id");
+      copy.querySelector(".analysis-toggle")?.remove();
+      feedback.append(copy);
+      if(panel.querySelector(".reference-head")&&complete(entry)){
+        const rating=make("div","rating");
+        rating.append(make("strong","","主观题自评"));
+        for(const points of [0,1,2]){
+          const button=make("button","",points+" 分");
+          button.setAttribute("aria-pressed",String(entry.points===points));
+          button.addEventListener("click",()=>{
+            entry.points=points;
+            rating.querySelectorAll("button").forEach(el=>el.setAttribute("aria-pressed",String(el===button)));
+            refresh();
+          });
+          rating.append(button);
+        }
+        feedback.append(rating);
+      }
+    }
+    question.append(feedback);
+  }
+  function showItem(index){
+    if(index<0||index>=entries.length)return;
+    at=index;
+    if(mobile.matches)sheet.open=false;
+    const entry=entries[at],{item}=entry;
+    const meta=make("div","meta");
+    meta.append(make("span","number","第 "+(at+1)+" 题"),make("b","",item.kind));
+    if(submitted){
+      const verdict=make("span");
+      verdict.id="verdict";
+      meta.append(verdict);
+    }else meta.append(make("span","serial","2 分"));
+    question.replaceChildren(meta);
+    if(submitted)question.append(make("div","chapterLabel",item.label+"　·　总题号 "+item.number));
+    const title=item.card.querySelector("h2").cloneNode(true);
+    title.id="examStem";
+    question.append(title);
+    for(const figure of item.card.querySelectorAll(":scope > figure"))question.append(figure.cloneNode(true));
+    const area=make("div","response");
+    area.setAttribute("role","group");
+    area.setAttribute("aria-labelledby","examStem");
+    if(item.kind==="填空题"||item.kind==="主观题")writeText(entry,area);
+    else chooseOptions(entry,area);
+    question.append(area);
+    if(submitted)addFeedback(entry);
+    $("#position").textContent=(at+1)+" / "+size;
+    $("#prevItem").disabled=at===0;
+    $("#nextItem").textContent=at===size-1&&!submitted?"交卷":"下一题";
+    $("#nextItem").disabled=at===size-1&&submitted;
+    refresh();
+    window.scrollTo(0,0);
+    question.focus({preventScroll:true});
+  }
+  function jump(states){
+    for(let step=1;step<=size;step++){
+      const next=(at+step)%size;
+      if(states.includes(status(entries[next])))return showItem(next);
+    }
+  }
+  function submit(){
+    if(submitted)return;
+    const blank=entries.filter(entry=>!complete(entry)).length;
+    const prompt=blank?"还有 "+blank+" 题未答完，未答完的题目计 0 分。":"已完成全部 50 题。";
+    confirmAction("确认交卷？",prompt+"交卷后不能修改作答。","确认交卷",()=>{
+      submitted=true;
+      for(const entry of entries)entry.points=grade(entry);
+      $("#submitExam").hidden=true;
+      $("#results").hidden=$("#rescope").hidden=$("#retake").hidden=false;
+      const pending=entries.findIndex(entry=>entry.points===null);
+      const miss=entries.findIndex(entry=>entry.points!==2);
+      showItem(pending>=0?pending:Math.max(0,miss));
+    });
+  }
+  $("#jumpEmpty").addEventListener("click",()=>jump(["blank"]));
+  $("#nextMiss").addEventListener("click",()=>jump(["wrong","partial","blank"]));
+  $("#nextPending").addEventListener("click",()=>jump(["pending"]));
+  $("#prevItem").addEventListener("click",()=>showItem(at-1));
+  $("#nextItem").addEventListener("click",()=>at===size-1?submit():showItem(at+1));
+  $("#submitExam").addEventListener("click",submit);
+})();
 </script>
 </body>
 </html>
