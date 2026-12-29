@@ -1,6 +1,7 @@
 <div align="center">
 
-# 北航《航空发动机系统设计与分析》题库
+# 北航《航空发动机系统设计与分析》题库<br>Aircraft Engine System Design and Analysis
+
 
 ![BUAA · 2026 秋](https://img.shields.io/badge/BUAA-2026_%E7%A7%8B-155CA6?style=flat-square)
 ![五章作业 74 题](https://img.shields.io/badge/%E4%BA%94%E7%AB%A0%E4%BD%9C%E4%B8%9A-74_%E9%A2%98-2979C6?style=flat-square)
