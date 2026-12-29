@@ -17,7 +17,15 @@ a{color:inherit}
 button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #4591de;outline-offset:2px}
 header{background:linear-gradient(112deg,#e9f5ff 0%,#d7ebff 74%,#cfe8ff 100%);color:var(--navy);border-top:4px solid #82bfff}
 .wrap{max-width:1152px;margin:0 auto;padding:0 24px}
-header .wrap{padding-top:30px;padding-bottom:30px}
+header .wrap{padding-top:30px;padding-bottom:30px;position:relative}
+#resources{display:flex;align-items:center;gap:9px;position:absolute;right:24px;top:59px}
+#resources a{display:inline-flex;align-items:center;gap:6px;background:#ffffffbf;color:#175a9f;text-decoration:none;border:1px solid #afd1f3;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+#resources a:hover{background:white;border-color:#6baae8}
+.exam #resources{display:none}
+@media(max-width:900px){
+ #resources{position:static;margin-top:12px}
+ #resources a{padding:5px 11px;font-size:12px}
+}
 .overline{display:flex;align-items:center;gap:11px;font-size:13px;letter-spacing:.09em;color:#365f88}
 .overline svg{color:#2678cd}
 h1{margin:6px 0 8px;font-size:clamp(25px,3.6vw,35px);letter-spacing:.015em;line-height:1.42}
@@ -221,7 +229,7 @@ li img{display:block;max-width:100%;height:auto;background:white}
 #sheetCount{float:right;color:var(--muted);font-weight:400;font-size:13px;line-height:26px}
 #sheetGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 15px}
 .sheet-number{background:#f6f9fd;color:#416080;font-size:13px;padding:3px 0;border:1px solid #e0eaf6;min-height:36px}
-.sheet-number[data-state="answered"]{background:#dbeeff;border-color:#c1dffd;color:#105698}
+.sheet-number[data-state="draft"]{background:#dbeeff;border-color:#c1dffd;color:#105698}
 .sheet-number[data-state="right"]{background:#dff5ef;border-color:#c4e9e0;color:#0a6955}
 .sheet-number[data-state="wrong"]{background:#ffebe6;border-color:#f6d1c7;color:#a43a23}
 .sheet-number[data-state="pending"]{background:#fff3d5;border-color:#f5deac;color:#885310}
@@ -230,7 +238,7 @@ li img{display:block;max-width:100%;height:auto;background:white}
 .sheet-number[aria-current],.sheet-number:hover{border-color:#196dbc;box-shadow:inset 0 0 0 1px #196dbc}
 #sheetLegend{display:flex;justify-content:center;gap:8px 12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:13px 6px}
 .dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:#cbd9ea;margin-right:5px}
-.dot.answered::before{background:#83bff7}.dot.right::before{background:#4bbca0}.dot.wrong::before{background:#f38975}.dot.pending::before{background:#ebbc52}
+.dot.draft::before{background:#83bff7}.dot.right::before{background:#4bbca0}.dot.wrong::before{background:#f38975}.dot.pending::before{background:#ebbc52}
 #jumpEmpty{display:block;margin:0 auto 14px;color:var(--blue);min-height:32px;font-size:13px}
 .question-panel{padding:24px 28px;min-width:0;overflow-wrap:anywhere}
 #examQuestion{outline:none}
@@ -266,8 +274,12 @@ li img{display:block;max-width:100%;height:auto;background:white}
 .result-tools button{color:var(--blue);font-size:13px;min-height:34px}
 .verdict{font-size:14px;font-weight:bold;margin-left:auto;color:var(--muted)}
 .verdict.wrong{color:#a43a23}.verdict.pending{color:#885310}.verdict.right{color:#096954}
-.feedback{margin-top:18px}
-.solution{font-weight:bold;color:var(--blue);font-size:15px}
+.check-hint{margin:12px 0 0;color:var(--muted);font-size:13px}
+.feedback{margin-top:18px;outline:none}
+.solution{display:flex;align-items:baseline;gap:10px;font-weight:bold;color:var(--blue);font-size:15px}
+.result-tag{flex:none;color:var(--muted);background:#eef4fb;border-radius:5px;padding:2px 8px;font-size:13px}
+.result-tag.right{background:#def5eb;color:#086451}
+.result-tag.wrong{background:#ffebe6;color:#a43a23}
 .rating{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;margin-top:14px}
 .rating strong{margin-right:5px}
 .rating button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
@@ -338,6 +350,10 @@ li img{display:block;max-width:100%;height:auto;background:white}
   <div class="overline"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h5q4 0 4 3 0-3 4-3h5v15h-5q-4 0-4 2 0-2-4-2H3ZM12 7v14"/></svg> 学堂在线　/　航空发动机系统设计与分析（2026 秋）</div>
   <h1>航空发动机 · 作业与期末题库</h1>
   <div class="summary"><span>共 <b>321</b> 题</span><span>五章作业 <b>74</b> 题</span><span>期末考试 <b>247</b> 题</span><span>单选 <b>101</b></span><span>多选 <b>91</b></span><span>判断 <b>102</b></span><span>填空 <b>11</b></span><span>主观 <b>16</b></span></div>
+ </div>
+ <div id="resources" hidden>
+  <a id="downloadHTML" href="./index.html" download="北航航空发动机题库-2026秋.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 HTML</a>
+  <a id="openPDF" href="./buaa-aesdaa-2026.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>查看 PDF</a>
  </div>
 </div></header>
 <div class="bar">
@@ -1098,7 +1114,7 @@ li img{display:block;max-width:100%;height:auto;background:white}
    </div>
    <div class="scope-list kinds"><label class="scope-option"><input type="checkbox" name="kinds" value="单选题" checked><span>单选题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="多选题" checked><span>多选题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="判断题" checked><span>判断题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="填空题" checked><span>填空题</span></label><label class="scope-option"><input type="checkbox" name="kinds" value="主观题" checked><span>主观题</span></label></div>
   </div>
-  <p class="exam-rule">多选和填空须全部答对才得分。主观题交卷后对照参考答案自评，其余题型自动判分。</p>
+  <p class="exam-rule">单选和判断点选即判分。多选、填空和主观题点「确认答案」后显示解析，主观题对照参考答案自评。显示答案后，本题作答将锁定。</p>
   <div class="scope-foot">
    <p id="poolInfo" role="status"></p>
    <button id="startExam" class="primary" type="submit">开始考试</button>
@@ -1119,7 +1135,7 @@ li img{display:block;max-width:100%;height:auto;background:white}
      <summary>答题卡<span id="sheetCount"></span></summary>
      <div id="sheetGrid"></div>
      <div id="sheetLegend"></div>
-     <button id="jumpEmpty">跳到下一道未答题</button>
+     <button id="jumpEmpty">下一道未完成的题</button>
     </details>
    </aside>
    <section class="exam-panel question-panel" aria-label="试题">
@@ -1145,6 +1161,13 @@ li img{display:block;max-width:100%;height:auto;background:white}
 </dialog>
 <script>
 const $=selector=>document.querySelector(selector);
+if(["https:","http:"].includes(location.protocol)){
+  $("#resources").hidden=false;
+  if(new URLSearchParams(location.search).get("download")==="html"){
+    $("#downloadHTML").click();
+    history.replaceState(null,"",location.pathname+location.hash);
+  }
+}
 const cards=[...document.querySelectorAll("article")];
 const toc=$("#index"), nav=$("nav"), mobile=matchMedia("(max-width:900px)");
 const groups=[...nav.querySelectorAll(".nav-group")];
@@ -1317,15 +1340,15 @@ window.addEventListener("hashchange",highlightTarget);
 new ResizeObserver(()=>document.documentElement.style.setProperty("--top",Math.ceil($(".bar").getBoundingClientRect().height+16)+"px")).observe($(".bar"));
 update();
 highlightTarget();
-// The paper is separate from the bank. Only the question and its options
-// are copied into the active paper. Explanations are rendered after submission.
+// Only reveal the current answer once its response is final. Submitting
+// the paper grades any remaining drafts and preserves earlier self-ratings.
 (()=>{
   const size=50, answerKey={"1":["正确"],"2":["正确"],"3":["错误"],"4":["正确"],"5":["错误"],"6":["A","B","C","D"],"7":["A","B","C","D","E"],"8":["A","B","C","D"],"9":["A","B","C","D"],"10":["A","B","C","D"],"11":["A","B","C","D"],"12":["C"],"13":["A"],"14":["D"],"15":["D"],"16":["错误"],"17":["错误"],"18":["错误"],"19":["错误"],"20":["错误"],"21":["A","C"],"22":["B","D"],"23":["A","C","D"],"24":["A","C"],"25":["A","B","C","D"],"26":["A"],"27":["B"],"28":["B"],"29":["A"],"30":["不变","不变","不变","不变"],"31":["加力温度与涡轮后温度","加力推力与中间状态推力"],"32":["油门特性"],"33":["错误"],"34":["A","D"],"35":["B","D"],"36":["A","B","D"],"37":["A","D"],"38":["A","B","C","D"],"39":["B"],"40":["A"],"41":["C"],"42":["降低","减小"],"43":["正确"],"44":["B","D"],"45":["正确"],"46":["正确"],"47":["正确"],"48":["正确"],"49":["正确"],"50":["A","B","D","E","F"],"51":["A","B","C","D"],"52":["A","B","C","D"],"53":["A","B","C","D"],"54":["A","B","C"],"55":["A","B","D"],"56":["B"],"57":["C"],"58":["C"],"59":["C"],"60":["正确"],"61":["正确"],"62":["正确"],"63":["正确"],"64":["正确"],"65":["A","B","C","D"],"66":["A","B","D"],"67":["A","B"],"68":["A","B","D"],"69":["A","B","C","D"],"70":["A","C","D"],"71":["D"],"72":["D"],"73":["B"],"74":["D"],"75":["B"],"76":["A"],"77":["B"],"78":["C"],"79":["C"],"80":["A"],"81":["D"],"82":["D"],"83":["D"],"84":["C"],"85":["C"],"86":["D"],"87":["C"],"88":["C"],"89":["D"],"90":["B"],"91":["B"],"92":["D"],"93":["A"],"94":["B"],"95":["D"],"96":["D"],"97":["A"],"98":["B"],"99":["B"],"100":["C"],"101":["D"],"102":["C"],"103":["D"],"104":["C"],"105":["A"],"106":["A"],"107":["C"],"108":["B"],"109":["B"],"110":["B"],"111":["D"],"112":["A"],"113":["A"],"114":["A"],"115":["C"],"116":["C"],"117":["A","B","C","D","E"],"118":["A","B","C"],"119":["B","D"],"120":["A","C","D"],"121":["A","B","C","D"],"122":["A","B"],"123":["A","B","C","D"],"124":["A","B","C"],"125":["A","D"],"126":["A","C","D"],"127":["A","B","C","D"],"128":["A","B","C","D"],"129":["A","B","D"],"130":["A","B","C","D"],"131":["A","B","C"],"132":["A","D"],"133":["B","C"],"134":["A","B","C","D"],"135":["A","B","C","D"],"136":["B","C","D"],"137":["A","B","C","D"],"138":["A","B","C"],"139":["A","B","C"],"140":["A","B"],"141":["A","B","D"],"142":["A","B","D"],"143":["A","B","C","D"],"144":["不变","不变","不变","不变"],"145":["油门特性"],"146":["降低","增大","增大","降低"],"147":["或飞行速度"],"156":["正确"],"157":["正确"],"158":["正确"],"159":["正确"],"160":["错误"],"161":["正确"],"162":["正确"],"163":["错误"],"164":["错误"],"165":["正确"],"166":["正确"],"167":["错误"],"168":["正确"],"169":["正确"],"170":["正确"],"171":["正确"],"172":["正确"],"173":["正确"],"174":["正确"],"175":["正确"],"176":["错误"],"177":["正确"],"178":["正确"],"179":["正确"],"180":["正确"],"181":["正确"],"182":["错误"],"183":["正确"],"184":["错误"],"185":["正确"],"186":["正确"],"187":["正确"],"188":["正确"],"189":["错误"],"190":["正确"],"191":["正确"],"192":["正确"],"193":["正确"],"194":["正确"],"195":["B"],"196":["B"],"197":["A"],"198":["B"],"199":["A"],"200":["A"],"201":["D"],"202":["D"],"203":["B"],"204":["B"],"205":["D"],"206":["B"],"207":["A","C"],"208":["A","B","C","D"],"209":["B","D"],"210":["A","C"],"211":["A","B","C"],"212":["A","B","C","D"],"213":["C","D"],"214":["A","B","D","E"],"215":["B","D"],"216":["加力温度与涡轮后温度","加力推力与中间状态推力"],"217":["降低","减小"],"220":["错误"],"221":["正确"],"222":["错误"],"223":["正确"],"224":["正确"],"225":["正确"],"226":["正确"],"227":["错误"],"228":["错误"],"229":["错误"],"230":["正确"],"231":["正确"],"232":["正确"],"233":["A"],"234":["C"],"235":["C"],"236":["B"],"237":["B"],"238":["A"],"239":["D"],"240":["C"],"241":["C"],"242":["B"],"243":["C"],"244":["A","D"],"245":["A","B","C"],"246":["A","C"],"247":["A","B","C","D"],"248":["A","D"],"249":["A","B","C","D"],"250":["A","B","C"],"251":["A","C"],"252":["A","B","C","D"],"253":["A","B","C","D"],"254":["飞行速度"],"258":["正确"],"259":["正确"],"260":["正确"],"261":["正确"],"262":["错误"],"263":["正确"],"264":["错误"],"265":["正确"],"266":["错误"],"267":["B"],"268":["C"],"269":["C"],"270":["A"],"271":["B"],"272":["A"],"273":["A"],"274":["B"],"275":["A"],"276":["A"],"277":["A","B","C","D","E"],"278":["B","C","D"],"279":["B","C","D"],"280":["A","B","C"],"281":["A","B","C"],"282":["A","B","C"],"283":["B","D"],"284":["A","B","C","D"],"285":["C","D"],"287":["正确"],"288":["正确"],"289":["正确"],"290":["错误"],"291":["正确"],"292":["错误"],"293":["错误"],"294":["错误"],"295":["错误"],"296":["错误"],"297":["D"],"298":["C"],"299":["D"],"300":["B"],"301":["C"],"302":["D"],"303":["A"],"304":["B","C","D"],"305":["A","C"],"306":["A","B","D"],"307":["A","B","C"],"308":["A","C"],"309":["A","B","C","D"],"310":["A","B","C","D"],"313":["正确"],"314":["错误"],"315":["正确"],"316":["正确"],"317":["错误"],"318":["正确"],"319":["正确"],"320":["正确"],"321":["错误"]};
   const exam=$("#exam"),setup=$("#examSetup"),paper=$("#paper"),sheet=$("#sheet");
   const grid=$("#sheetGrid"),question=$("#examQuestion"),confirmBox=$("#examConfirm");
   const sources=[...setup.querySelectorAll('[name="sources"]')];
   const kinds=[...setup.querySelectorAll('[name="kinds"]')];
-  const statusText={blank:"未答",answered:"已答",right:"答对",wrong:"答错",partial:"部分正确",pending:"待自评"};
+  const statusText={blank:"未答",draft:"待确认",right:"答对",wrong:"答错",partial:"部分正确",pending:"待自评"};
   let entries=[],at=0,submitted=false,pool=[],studyY=0;
   const make=(tag,cls="",text="")=>{
     const node=document.createElement(tag);
@@ -1334,6 +1357,8 @@ highlightTarget();
     return node;
   };
   const complete=entry=>entry.values.length>0&&entry.values.every(v=>v.trim()!=="");
+  const hasDraft=entry=>entry.values.some(v=>v.trim()!=="");
+  const instant=entry=>["单选题","判断题"].includes(entry.item.kind);
   const selected=list=>new Set(list.filter(input=>input.checked).map(input=>input.value));
 
   function updatePool(){
@@ -1373,7 +1398,7 @@ highlightTarget();
       const item=versions[Math.floor(Math.random()*versions.length)];
       const key=answerKey[item.number];
       const values=item.kind==="填空题"?Array(key.length).fill(""):item.kind==="主观题"?[""]:[];
-      return {item,key,values,points:null};
+      return {item,key,values,points:null,checked:false};
     });
   }
   function grade(entry){
@@ -1385,8 +1410,8 @@ highlightTarget();
     return entry.values.length===entry.key.length&&entry.key.every(x=>entry.values.includes(x))?2:0;
   }
   function status(entry){
+    if(!entry.checked)return hasDraft(entry)?"draft":"blank";
     if(!complete(entry))return "blank";
-    if(!submitted)return "answered";
     if(entry.points===null)return "pending";
     return entry.points===2?"right":entry.points===1?"partial":"wrong";
   }
@@ -1467,7 +1492,7 @@ highlightTarget();
   mobile.addEventListener("change",()=>{sheet.open=!mobile.matches});
 
   function refresh(){
-    const counts={blank:0,answered:0,right:0,wrong:0,partial:0,pending:0};
+    const counts={blank:0,draft:0,right:0,wrong:0,partial:0,pending:0};
     let points=0;
     entries.forEach((entry,i)=>{
       const state=status(entry),button=grid.children[i];
@@ -1480,23 +1505,33 @@ highlightTarget();
       if(i===at)button.setAttribute("aria-current","step");
       else button.removeAttribute("aria-current");
     });
-    const progress="已答 "+(size-counts.blank)+" / "+size;
+    const progress="已答 "+(size-counts.blank-counts.draft)+" / "+size;
     $("#examStatus").textContent=submitted?"已交卷":progress;
     $("#sheetCount").textContent=submitted?"共 50 题":progress;
-    $("#jumpEmpty").hidden=submitted||!counts.blank;
-    const states=submitted?["right","wrong","partial","blank","pending"].filter(s=>counts[s]):["answered","blank"];
+    $("#jumpEmpty").hidden=submitted||!(counts.blank+counts.draft);
+    const states=["right","wrong","partial","pending","draft","blank"].filter(s=>counts[s]);
     $("#sheetLegend").replaceChildren(...states.map(s=>make("span","dot "+s,statusText[s])));
+    const entry=entries[at],state=status(entry);
+    if(entry.checked){
+      $("#verdict").textContent=state==="pending"?"待自评":statusText[state]+" · "+entry.points+" 分";
+      $("#verdict").className="verdict "+state;
+    }
+    $("#nextItem").textContent=state==="draft"&&complete(entry)?"确认答案":at===size-1&&!submitted?"交卷":"下一题";
+    $("#nextItem").disabled=at===size-1&&submitted;
     if(!submitted)return;
     $("#scoreLabel").textContent=counts.pending?"已得分":"本次得分";
     $("#points").textContent=points;
     $("#breakdown").textContent=states.map(s=>statusText[s]+" "+counts[s]+" 题").join(" · ");
     $("#nextPending").hidden=!counts.pending;
     $("#nextMiss").hidden=!counts.wrong&&!counts.blank&&!counts.partial;
-    const entry=entries[at],state=status(entry);
-    $("#verdict").textContent=state==="pending"?"待自评":statusText[state]+" · "+entry.points+" 分";
-    $("#verdict").className="verdict "+state;
   }
 
+  function checkCurrent(entry){
+    if(submitted||entry.checked||entry!==entries[at]||!complete(entry))return;
+    entry.points=grade(entry);
+    entry.checked=true;
+    showItem(at,true);
+  }
   function chooseOptions(entry,area){
     const multiple=entry.item.kind==="多选题";
     const options=entry.item.kind==="判断题"?["正确","错误"].map(value=>[value,null]):
@@ -1508,15 +1543,16 @@ highlightTarget();
       input.type=multiple?"checkbox":"radio";
       input.name="option";input.value=value;
       input.checked=entry.values.includes(value);
-      input.disabled=submitted;
+      input.disabled=entry.checked;
       input.addEventListener("change",()=>{
-        if(submitted)return;
+        if(entry.checked)return;
         entry.values=[...area.querySelectorAll("input:checked")].map(el=>el.value);
-        refresh();
+        if(multiple)refresh();
+        else checkCurrent(entry);
       });
       label.append(input,make("b","",value));
       if(content)label.append(content.cloneNode(true));
-      if(submitted){
+      if(entry.checked){
         if(entry.key.includes(value))label.classList.add("is-right");
         else if(input.checked)label.classList.add("is-wrong");
       }
@@ -1531,13 +1567,21 @@ highlightTarget();
       if(essay)field.rows=5;
       else field.type="text";
       field.autocomplete="off";
-      field.placeholder=submitted?"未作答":essay?"在这里写下你的思路和答案":"输入答案";
-      field.readOnly=submitted;
+      field.placeholder=entry.checked?"未作答":essay?"在这里写下你的思路和答案":"输入答案";
+      field.readOnly=entry.checked;
       field.value=value;
       field.addEventListener("input",()=>{
-        const wasComplete=complete(entry);
+        if(entry.checked)return;
+        const wasComplete=complete(entry),wasDraft=hasDraft(entry);
         entry.values[i]=field.value;
-        if(complete(entry)!==wasComplete)refresh();
+        if(complete(entry)!==wasComplete||hasDraft(entry)!==wasDraft)refresh();
+      });
+      field.addEventListener("keydown",event=>{
+        if(entry.checked||event.isComposing||event.key!=="Enter")return;
+        if(essay&&!event.ctrlKey&&!event.metaKey)return;
+        event.preventDefault();
+        if(complete(entry))checkCurrent(entry);
+        else area.querySelectorAll("input")[entry.values.findIndex(v=>!v.trim())]?.focus();
       });
       label.append(make("span","",essay?"你的作答":"第 "+(i+1)+" 空"),field);
       area.append(label);
@@ -1546,8 +1590,14 @@ highlightTarget();
   function addFeedback(entry){
     const original=entry.item.card;
     const feedback=make("div","feedback");
+    feedback.tabIndex=-1;
+    feedback.setAttribute("role","region");
+    feedback.setAttribute("aria-label","本题答案与分析");
     if(entry.item.kind!=="主观题"){
-      feedback.append(make("div","solution","正确答案　"+original.querySelector(".key").textContent));
+      const solution=make("div","solution");
+      solution.append(make("b","result-tag "+status(entry),statusText[status(entry)]),
+        make("span","","正确答案　"+original.querySelector(".key").textContent));
+      feedback.append(solution);
     }
     for(const panel of original.querySelectorAll(":scope > .explain")){
       const copy=panel.cloneNode(true);
@@ -1573,14 +1623,14 @@ highlightTarget();
     }
     question.append(feedback);
   }
-  function showItem(index){
+  function showItem(index,justChecked=false){
     if(index<0||index>=entries.length)return;
     at=index;
     if(mobile.matches)sheet.open=false;
     const entry=entries[at],{item}=entry;
     const meta=make("div","meta");
     meta.append(make("span","number","第 "+(at+1)+" 题"),make("b","",item.kind));
-    if(submitted){
+    if(entry.checked){
       const verdict=make("span");
       verdict.id="verdict";
       meta.append(verdict);
@@ -1597,12 +1647,22 @@ highlightTarget();
     if(item.kind==="填空题"||item.kind==="主观题")writeText(entry,area);
     else chooseOptions(entry,area);
     question.append(area);
-    if(submitted)addFeedback(entry);
+    if(entry.checked)addFeedback(entry);
+    else if(!instant(entry)){
+      const cue=entry.item.kind==="多选题"?"选好所有选项":entry.item.kind==="填空题"?"填完所有空格":"写好作答";
+      question.append(make("p","check-hint",cue+"后，点「确认答案」查看"+(entry.item.kind==="主观题"?"参考答案并自评。":"答案和解析。")));
+    }
     $("#position").textContent=(at+1)+" / "+size;
     $("#prevItem").disabled=at===0;
-    $("#nextItem").textContent=at===size-1&&!submitted?"交卷":"下一题";
-    $("#nextItem").disabled=at===size-1&&submitted;
     refresh();
+    if(justChecked){
+      const feedback=question.querySelector(".feedback");
+      feedback.focus({preventScroll:true});
+      const bounds=feedback.getBoundingClientRect();
+      const room=bounds.top-$(".bar").getBoundingClientRect().bottom-16;
+      if(bounds.bottom>innerHeight-12&&room>0)window.scrollBy(0,Math.min(bounds.bottom-innerHeight+12,room));
+      return;
+    }
     window.scrollTo(0,0);
     question.focus({preventScroll:true});
   }
@@ -1616,9 +1676,14 @@ highlightTarget();
     if(submitted)return;
     const blank=entries.filter(entry=>!complete(entry)).length;
     const prompt=blank?"还有 "+blank+" 题未答完，未答完的题目计 0 分。":"已完成全部 50 题。";
-    confirmAction("确认交卷？",prompt+"交卷后不能修改作答。","确认交卷",()=>{
+    const drafts=entries.filter(entry=>!entry.checked&&complete(entry)).length;
+    confirmAction("确认交卷？",prompt+(drafts?drafts+" 题待确认，将一并判分。":"")+"交卷后不能修改作答。","确认交卷",()=>{
       submitted=true;
-      for(const entry of entries)entry.points=grade(entry);
+      for(const entry of entries){
+        if(entry.checked)continue;
+        entry.points=grade(entry);
+        entry.checked=true;
+      }
       $("#submitExam").hidden=true;
       $("#results").hidden=$("#rescope").hidden=$("#retake").hidden=false;
       const pending=entries.findIndex(entry=>entry.points===null);
@@ -1626,11 +1691,16 @@ highlightTarget();
       showItem(pending>=0?pending:Math.max(0,miss));
     });
   }
-  $("#jumpEmpty").addEventListener("click",()=>jump(["blank"]));
+  $("#jumpEmpty").addEventListener("click",()=>jump(["blank","draft"]));
   $("#nextMiss").addEventListener("click",()=>jump(["wrong","partial","blank"]));
   $("#nextPending").addEventListener("click",()=>jump(["pending"]));
   $("#prevItem").addEventListener("click",()=>showItem(at-1));
-  $("#nextItem").addEventListener("click",()=>at===size-1?submit():showItem(at+1));
+  $("#nextItem").addEventListener("click",()=>{
+    const entry=entries[at];
+    if(!entry.checked&&complete(entry))return checkCurrent(entry);
+    if(at===size-1)return submit();
+    showItem(at+1);
+  });
   $("#submitExam").addEventListener("click",submit);
 })();
 </script>
