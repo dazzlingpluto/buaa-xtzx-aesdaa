@@ -5,9 +5,9 @@
 
 ![BUAA · 2026 秋](https://img.shields.io/badge/BUAA-2026_%E7%A7%8B-155CA6?style=flat-square)
 ![五章作业 74 题](https://img.shields.io/badge/%E4%BA%94%E7%AB%A0%E4%BD%9C%E4%B8%9A-74_%E9%A2%98-2979C6?style=flat-square)
-![期末考试 287 题](https://img.shields.io/badge/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95-287_%E9%A2%98-078779?style=flat-square)
+![期末考试 303 题](https://img.shields.io/badge/%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95-303_%E9%A2%98-078779?style=flat-square)
 ![随机考试 50 题](https://img.shields.io/badge/%E9%9A%8F%E6%9C%BA%E8%80%83%E8%AF%95-50_%E9%A2%98-7855B3?style=flat-square)
-![PDF 105 页](https://img.shields.io/badge/PDF-105_%E9%A1%B5-C35136?style=flat-square)
+![PDF 111 页](https://img.shields.io/badge/PDF-111_%E9%A1%B5-C35136?style=flat-square)
 
 **[打开在线题库](https://dazzlingpluto.github.io/buaa-xtzx-aesdaa/)**　·　[下载离线 HTML](https://dazzlingpluto.github.io/buaa-xtzx-aesdaa/?download=html)　·　[查看 PDF](https://dazzlingpluto.github.io/buaa-xtzx-aesdaa/buaa-aesdaa-2026.pdf)　·　[提交纠错](https://github.com/dazzlingpluto/buaa-xtzx-aesdaa/issues/new)
 
@@ -15,7 +15,7 @@
   <img src="docs/home.png" width="100%" alt="点击打开 HTML 题库。左侧按章节速查答案，右侧查看原题、答案和简要分析。">
 </a>
 
-<sub>学堂在线 2026 秋季课程 · 361 道题均附简要分析 · 点击上图进入题库</sub>
+<sub>学堂在线 2026 秋季课程 · 377 道题均附简要分析 · 点击上图进入题库</sub>
 
 </div>
 
@@ -27,13 +27,13 @@
 
 ## 🔎 查答案与刷题
 
-- **答案**　点章节名展开题号，点题号跳到原题。期末目录可以分别展开单选 89 题、多选 79 题、判断 95 题、填空 7 题和主观 17 题。简要分析默认收起，点按即可展开。手机上先点「答案速查」打开目录。
+- **答案**　点章节名展开题号，点题号跳到原题。期末目录可以分别展开单选 90 题、多选 84 题、判断 102 题、填空 7 题和主观 20 题。简要分析默认收起，点按即可展开。手机上先点「答案速查」打开目录。
 - **刷题**　目录只显示题号，选择题保留全部选项。想好后点「查看答案」，再点「简要分析」看思路。
-- **搜索**　输入 `增压比` 查关键词，`26` 查总题号，`2-11` 查第二章第 11 题，`期末42` 查期末第 42 题。输入 `新增` 可查看本次新增的 16 题（期末第 272–287 题）。
+- **搜索**　输入 `增压比` 查关键词，`26` 查总题号，`2-11` 查第二章第 11 题，`期末42` 查期末第 42 题。输入 `新增` 可查看本次新增的 16 题（期末第 288–303 题）。
 
 ## ✍️ 随机考试
 
-勾选作业章节、期末考试和题型，点「开始考试」。每次按题干去重后随机抽 **50 题**，每题 2 分，满分 100 分。全部来源合选时有 307 道不同题干，范围不足 50 题时页面会提示还差多少题。
+勾选作业章节、期末考试和题型，点「开始考试」。每次按题干去重后随机抽 **50 题**，每题 2 分，满分 100 分。全部来源合选时有 321 道不同题干，范围不足 50 题时页面会提示还差多少题。
 
 | 题型 | 何时显示答案 | 计分方式 |
 | --- | --- | --- |
@@ -52,8 +52,8 @@
 <details>
 <summary>题号变化与纠错说明</summary>
 
-原 345 题的题号和答案保持不变。本次新增的 16 道期末题对应总题号 346–361（期末 272–287），见 PDF 第 101–105 页。
+原 361 题的题号和答案保持不变。本次新增的 16 道期末题对应总题号 362–377（期末 288–303），见 PDF 第 106–111 页。
 
-答案与分析供复习参考。18 道题标注了「建议结合课程讲义复核」。如有出入，欢迎[提交纠错](https://github.com/dazzlingpluto/buaa-xtzx-aesdaa/issues/new)，请附上总题号、修改建议和依据。
+答案与分析供复习参考。21 道题标注了「建议结合课程讲义复核」。如有出入，欢迎[提交纠错](https://github.com/dazzlingpluto/buaa-xtzx-aesdaa/issues/new)，请附上总题号、修改建议和依据。
 
 </details>
